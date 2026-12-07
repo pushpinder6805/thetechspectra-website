@@ -335,8 +335,8 @@ export const orders = pgTable(
     }),
     userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
     leadId: uuid("lead_id").references(() => leads.id, { onDelete: "set null" }),
-    stripeCheckoutSessionId: text("stripe_checkout_session_id").unique(),
-    stripeCustomerId: text("stripe_customer_id"),
+    paypalOrderId: text("paypal_order_id").unique(),
+    paypalPayerId: text("paypal_payer_id"),
     status: text("status").notNull().default("pending"), // pending | paid | failed | partially_refunded | refunded | cancelled
     countryCode: text("country_code").notNull().default("US"),
     currency: text("currency").notNull().default("USD"),
@@ -384,7 +384,7 @@ export const payments = pgTable("payments", {
   orderId: uuid("order_id")
     .notNull()
     .references(() => orders.id, { onDelete: "cascade" }),
-  provider: text("provider").notNull().default("stripe"),
+  provider: text("provider").notNull().default("paypal"),
   providerPaymentIntentId: text("provider_payment_intent_id").unique(),
   providerChargeId: text("provider_charge_id"),
   status: text("status").notNull().default("paid"),
@@ -419,8 +419,9 @@ export const subscriptions = pgTable("subscriptions", {
     .notNull()
     .references(() => organizations.id, { onDelete: "cascade" }),
   orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
-  stripeSubscriptionId: text("stripe_subscription_id").unique(),
-  stripeCustomerId: text("stripe_customer_id"),
+  paypalSubscriptionId: text("paypal_subscription_id").unique(),
+  paypalPlanId: text("paypal_plan_id"),
+  paypalPayerId: text("paypal_payer_id"),
   packageSlug: text("package_slug").notNull(),
   currency: text("currency").notNull(),
   amountCents: integer("amount_cents").notNull(),
@@ -713,7 +714,7 @@ export const notifications = pgTable("notifications", {
 
 export const webhookEvents = pgTable("webhook_events", {
   id: uuid("id").defaultRandom().primaryKey(),
-  provider: text("provider").notNull(), // stripe | calcom
+  provider: text("provider").notNull(), // paypal | calcom
   providerEventId: text("provider_event_id").notNull().unique(),
   eventType: text("event_type").notNull(),
   idempotencyKey: text("idempotency_key"),

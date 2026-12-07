@@ -68,7 +68,7 @@ export default function AuthForm({
       </h1>
       <p className="form-intro">
         {mode === "signup"
-          ? "Use the email address from your Stripe checkout or consultation to link your projects automatically."
+          ? "Use the email address from your PayPal checkout or consultation to link your projects automatically."
           : "Access your project phases, uploaded snapshots, PDF/Excel reports, onboarding, and support tickets."}
       </p>
 

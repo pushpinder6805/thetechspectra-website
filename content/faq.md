@@ -13,7 +13,7 @@ faqs:
   answer: No honest provider can guarantee Google outcomes. Google alone selects verification methods, reviews suspension appeals, and ranks local results. We guarantee transparent specialist work, policy-compliant implementation, and verifiable before-and-after evidence in your client portal.
 
 - title: How does the client portal work after I pay?
-  answer: Immediately after Stripe checkout confirms payment, your client workspace is generated with a Project ID, phased delivery checklist, and structured Phase 1 onboarding wizard. Inside /dashboard you can track real phase progress, inspect uploaded snapshots/PDFs/Excel reports, approve copy, add custom tasks or document requests, and open support tickets.
+  answer: Immediately after PayPal checkout confirms payment, your client workspace is generated with a Project ID, phased delivery checklist, and structured Phase 1 onboarding wizard. Inside /dashboard you can track real phase progress, inspect uploaded snapshots/PDFs/Excel reports, approve copy, add custom tasks or document requests, and open support tickets.
 
 - title: What countries and currencies do you support?
   answer: Direct online checkout supports United States (USD) and Canada (CAD) single-location packages. Businesses with 4+ locations or located in other regions can book a free consultation for a custom scope and quotation.

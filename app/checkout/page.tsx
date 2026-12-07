@@ -3,7 +3,7 @@ import { buildPageMetadata } from "@lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Checkout | TheTechSpectra",
-  description: "Secure Stripe checkout for Google Business Profile & Local SEO packages.",
+  description: "Secure PayPal checkout for Google Business Profile & Local SEO packages.",
   path: "/checkout",
   noindex: true,
 });
@@ -26,7 +26,7 @@ export default function CheckoutPage({
           <h1>Confirm scope &amp; start your project.</h1>
           <p>
             Review deliverables, exclusions, and authorization terms before
-            completing payment through Stripe.
+            completing payment through PayPal.
           </p>
         </div>
 

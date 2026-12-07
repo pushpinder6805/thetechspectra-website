@@ -5,7 +5,15 @@ import { useEffect, useState } from "react";
 import Icon from "@components/Icon";
 import { formatCents } from "@lib/catalog";
 
-export default function CheckoutSuccessView({ sessionId }: { sessionId: string }) {
+export default function CheckoutSuccessView({
+  token = "",
+  subscriptionId = "",
+  orderCode = "",
+}: {
+  token?: string;
+  subscriptionId?: string;
+  orderCode?: string;
+}) {
   const [state, setState] = useState<{
     loading: boolean;
     error: string;
@@ -13,17 +21,22 @@ export default function CheckoutSuccessView({ sessionId }: { sessionId: string }
   }>({ loading: true, error: "", data: null });
 
   useEffect(() => {
-    if (!sessionId) {
+    if (!token && !subscriptionId) {
       setState({
         loading: false,
-        error: "Missing Stripe session reference.",
+        error: "Missing PayPal payment or subscription reference.",
         data: null,
       });
       return;
     }
 
+    const params = new URLSearchParams();
+    if (token) params.set("token", token);
+    if (subscriptionId) params.set("subscription_id", subscriptionId);
+    if (orderCode) params.set("order_code", orderCode);
+
     let active = true;
-    fetch(`/api/checkout?session_id=${encodeURIComponent(sessionId)}`)
+    fetch(`/api/checkout?${params.toString()}`)
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || "Verification failed");
@@ -44,15 +57,15 @@ export default function CheckoutSuccessView({ sessionId }: { sessionId: string }
     return () => {
       active = false;
     };
-  }, [sessionId]);
+  }, [token, subscriptionId, orderCode]);
 
   if (state.loading) {
     return (
       <div className="portal-card" style={{ maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
         <span className="p2-badge p2-badge-accent">Verifying Payment</span>
-        <h2 style={{ marginTop: 14 }}>Confirming your Stripe order and building your workspace…</h2>
+        <h2 style={{ marginTop: 14 }}>Confirming your PayPal payment and building your workspace…</h2>
         <p style={{ marginTop: 10, fontSize: 14 }}>
-          We verify every order directly with Stripe and provision your Project ID, phases, and tasks.
+          We verify and capture every order directly with PayPal and provision your Project ID, phases, and tasks.
         </p>
       </div>
     );

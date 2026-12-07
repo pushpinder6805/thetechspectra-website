@@ -2,7 +2,9 @@ import { NextRequest } from "next/server";
 import { and, eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "@db/index";
 import { getServerSession } from "@lib/auth";
-import { getStripe } from "@lib/stripe";
+import { cancelPayPalSubscription, getPayPalAutopayPortalUrl } from "@lib/paypal";
+import { getAgencyNotificationEmail, sendTransactionalEmail } from "@lib/mailer";
+import { recordAuditLog } from "@lib/workflows";
 
 export const runtime = "nodejs";
 
@@ -24,47 +26,74 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const requestedOrgId = typeof body.organizationId === "string" ? body.organizationId : null;
-  const targetOrgIds =
-    requestedOrgId && orgIds.includes(requestedOrgId) ? [requestedOrgId] : orgIds;
+  const action = typeof body.action === "string" ? body.action : "open_autopay";
 
-  const [subWithCustomer] = await db
-    .select()
-    .from(schema.subscriptions)
-    .where(inArray(schema.subscriptions.organizationId, targetOrgIds))
-    .limit(1);
+  if (action === "cancel_subscription") {
+    const subId = typeof body.subscriptionId === "string" ? body.subscriptionId : "";
+    const reason =
+      typeof body.reason === "string" && body.reason.trim()
+        ? body.reason.trim()
+        : "Customer requested cancellation via portal";
 
-  const [orderWithCustomer] = !subWithCustomer?.stripeCustomerId
-    ? await db
-        .select()
-        .from(schema.orders)
-        .where(
-          and(
-            inArray(schema.orders.organizationId, targetOrgIds),
-            eq(schema.orders.status, "paid"),
-          ),
-        )
-        .limit(1)
-    : [];
+    if (!subId) {
+      return Response.json(
+        { error: "Missing subscription ID." },
+        { status: 400 },
+      );
+    }
 
-  const stripeCustomerId =
-    subWithCustomer?.stripeCustomerId || orderWithCustomer?.stripeCustomerId;
+    const [sub] = await db
+      .select()
+      .from(schema.subscriptions)
+      .where(
+        and(
+          eq(schema.subscriptions.id, subId),
+          inArray(schema.subscriptions.organizationId, orgIds),
+        ),
+      )
+      .limit(1);
 
-  if (!stripeCustomerId) {
-    return Response.json(
-      {
-        error:
-          "No Stripe billing profile is linked to this account yet. Contact support if you need invoice updates.",
-      },
-      { status: 404 },
-    );
+    if (!sub || !sub.paypalSubscriptionId) {
+      return Response.json(
+        { error: "Active PayPal subscription not found for your account." },
+        { status: 404 },
+      );
+    }
+
+    await cancelPayPalSubscription(sub.paypalSubscriptionId, reason);
+
+    await db
+      .update(schema.subscriptions)
+      .set({
+        status: "cancelled",
+        cancelAtPeriodEnd: true,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.subscriptions.id, sub.id));
+
+    await recordAuditLog({
+      actorUserId: sessionData.user.id,
+      organizationId: sub.organizationId,
+      entityType: "subscription",
+      entityId: sub.paypalSubscriptionId,
+      action: "subscription_cancelled_by_customer",
+      metadata: { reason },
+    });
+
+    await sendTransactionalEmail({
+      to: getAgencyNotificationEmail(),
+      subject: `[Customer Cancelled PayPal Plan] ${sub.paypalSubscriptionId}`,
+      text: `Customer ${sessionData.user.email} cancelled PayPal subscription ${sub.paypalSubscriptionId}. Reason: ${reason}. Please prepare handover deliverables and remove Manager access promptly.`,
+    });
+
+    return Response.json({
+      cancelled: true,
+      subscriptionId: sub.id,
+      status: "cancelled",
+    });
   }
 
-  const stripe = getStripe();
-  const portal = await stripe.billingPortal.sessions.create({
-    customer: stripeCustomerId,
-    return_url: `${request.nextUrl.origin}/dashboard?tab=billing`,
+  return Response.json({
+    url: getPayPalAutopayPortalUrl(),
   });
-
-  return Response.json({ url: portal.url });
 }

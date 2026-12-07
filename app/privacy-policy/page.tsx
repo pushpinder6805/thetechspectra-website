@@ -41,9 +41,9 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Checkout &amp; billing records:</strong> Billing address,
-              purchased package snapshot, invoice metadata, and Stripe customer/order
-              identifiers. Payment cards are processed directly by Stripe Hosted
-              Checkout—we never collect or store raw card numbers.
+              purchased package snapshot, invoice metadata, and PayPal order/payer
+              identifiers. Payments are processed directly by PayPal—we never collect
+              or store raw card numbers.
             </li>
             <li>
               <strong>Portal onboarding &amp; project files:</strong> Structured

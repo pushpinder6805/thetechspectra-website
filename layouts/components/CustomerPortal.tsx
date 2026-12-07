@@ -204,14 +204,40 @@ export default function CustomerPortal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          action: "open_autopay",
           organizationId: activeProject?.organizationId,
         }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error || "Unavailable.");
-      window.location.href = json.url;
+      window.open(json.url, "_blank", "noopener,noreferrer");
+      setBusy(false);
     } catch (err: any) {
       setError(err.message);
+      setBusy(false);
+    }
+  }
+
+  async function cancelMonthlySubscription(subscriptionId: string) {
+    setBusy(true);
+    setError("");
+    setFeedback("");
+    try {
+      const res = await fetch("/api/portal/billing-portal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "cancel_subscription",
+          subscriptionId,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Unable to cancel plan.");
+      setFeedback("Monthly subscription cancelled. Future renewals stopped.");
+      await loadPortal();
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
       setBusy(false);
     }
   }
@@ -863,7 +889,7 @@ export default function CustomerPortal({
                   onClick={openBillingPortal}
                   disabled={busy}
                 >
-                  Manage in Stripe Billing Portal <Icon size={16} />
+                  Manage PayPal Autopay <Icon size={16} />
                 </button>
               </div>
 
@@ -905,6 +931,7 @@ export default function CustomerPortal({
                           <th>Status</th>
                           <th>Monthly Amount</th>
                           <th>Cancel at Period End</th>
+                          <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -916,6 +943,19 @@ export default function CustomerPortal({
                             </td>
                             <td>{formatCents(sub.amountCents, sub.currency)}/mo</td>
                             <td>{sub.cancelAtPeriodEnd ? "Yes" : "No"}</td>
+                            <td>
+                              {sub.status === "active" && (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary"
+                                  style={{ padding: "6px 12px", minHeight: 34, fontSize: 12 }}
+                                  disabled={busy}
+                                  onClick={() => cancelMonthlySubscription(sub.id)}
+                                >
+                                  Cancel Plan
+                                </button>
+                              )}
+                            </td>
                           </tr>
                         ))}
                       </tbody>

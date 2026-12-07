@@ -3,10 +3,18 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { getDb, schema } from "@db/index";
 import { ensureCatalogSeeded } from "@db/seed";
-import { getStripe } from "@lib/stripe";
+import {
+  capturePayPalOrder,
+  createPayPalOrder,
+  createPayPalSubscription,
+  ensurePayPalGrowthPlan,
+  getPayPalOrder,
+  getPayPalSubscription,
+  isPayPalConfigured,
+} from "@lib/paypal";
 import { getServerSession } from "@lib/auth";
 import { ADDONS, getPackageBySlug } from "@lib/catalog";
-import { fulfillPaidOrderFromStripe, generateCode, recordAuditLog } from "@lib/workflows";
+import { fulfillPaidOrder, generateCode, recordAuditLog } from "@lib/workflows";
 
 export const runtime = "nodejs";
 
@@ -73,8 +81,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!isPayPalConfigured()) {
+      return Response.json(
+        {
+          error:
+            "PayPal checkout is currently offline while merchant credentials are being finalized. Please book a free consultation or try again shortly.",
+        },
+        { status: 503 },
+      );
+    }
+
     const price = pkg.prices[input.countryCode];
-    const currency = price.currency;
+    const currency = price.currency as "USD" | "CAD";
     let subtotalCents = price.amountCents;
 
     const selectedAddons =
@@ -159,142 +177,225 @@ export async function POST(request: NextRequest) {
     }
 
     const origin = request.nextUrl.origin;
-    const stripe = getStripe();
-    const lineItems: any[] = [
-      {
-        price_data: {
-          currency: currency.toLowerCase(),
-          product_data: {
-            name: `${pkg.name} (${input.countryCode})`,
-            description: `${pkg.tagline} — ${input.businessName}`,
-          },
-          unit_amount: price.amountCents,
-          ...(pkg.billingType === "recurring"
-            ? { recurring: { interval: "month" as const } }
-            : {}),
-        },
-        quantity: 1,
-      },
-      ...selectedAddons.map((addon) => ({
-        price_data: {
-          currency: currency.toLowerCase(),
-          product_data: {
-            name: addon.name,
-            description: addon.description,
-          },
-          unit_amount:
-            currency === "CAD" ? addon.priceCadCents! : addon.priceUsdCents!,
-        },
-        quantity: 1,
-      })),
-    ];
+    const cancelUrl = `${origin}/checkout?cancelled=1&package=${pkg.slug}&country=${input.countryCode}`;
 
-    const checkoutSession = await stripe.checkout.sessions.create({
-      mode: pkg.billingType === "recurring" ? "subscription" : "payment",
-      customer_email: input.email.toLowerCase(),
-      line_items: lineItems,
-      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/checkout?cancelled=1&package=${pkg.slug}&country=${input.countryCode}`,
-      metadata: {
+    if (pkg.billingType === "recurring") {
+      const planId = await ensurePayPalGrowthPlan(currency, price.amountCents);
+      const returnUrl = `${origin}/checkout/success?order_code=${encodeURIComponent(orderCode)}&flow=subscription`;
+      const subscription = await createPayPalSubscription({
+        planId,
         orderId: order.id,
         orderCode,
-        packageSlug: pkg.slug,
-        countryCode: input.countryCode,
-      },
-      ...(pkg.billingType === "recurring"
-        ? {
-            subscription_data: {
-              metadata: {
-                orderId: order.id,
-                orderCode,
-                packageSlug: pkg.slug,
-              },
-            },
-          }
-        : {}),
+        subscriberName: input.contactName,
+        subscriberEmail: input.email.toLowerCase(),
+        returnUrl,
+        cancelUrl,
+      });
+
+      await db
+        .update(schema.orders)
+        .set({ paypalOrderId: subscription.paypalSubscriptionId })
+        .where(eq(schema.orders.id, order.id));
+
+      await recordAuditLog({
+        actorUserId: sessionData?.user?.id || null,
+        entityType: "order",
+        entityId: order.id,
+        action: "paypal_subscription_created",
+        metadata: {
+          orderCode,
+          paypalSubscriptionId: subscription.paypalSubscriptionId,
+          planId,
+        },
+      });
+
+      return Response.json({
+        checkoutUrl: subscription.approveUrl,
+        orderCode,
+        paypalSubscriptionId: subscription.paypalSubscriptionId,
+      });
+    }
+
+    const returnUrl = `${origin}/checkout/success?order_code=${encodeURIComponent(orderCode)}`;
+    const paypalOrder = await createPayPalOrder({
+      orderId: order.id,
+      orderCode,
+      currency,
+      totalCents: subtotalCents,
+      description: `${pkg.name} (${input.countryCode}) — ${input.businessName}`,
+      items: [
+        {
+          name: `${pkg.name} (${input.countryCode})`,
+          description: `${pkg.tagline} — ${input.businessName}`,
+          unitAmountCents: price.amountCents,
+          quantity: 1,
+        },
+        ...selectedAddons.map((addon) => ({
+          name: addon.name,
+          description: addon.description,
+          unitAmountCents:
+            currency === "CAD" ? addon.priceCadCents! : addon.priceUsdCents!,
+          quantity: 1,
+        })),
+      ],
+      customerEmail: input.email.toLowerCase(),
+      returnUrl,
+      cancelUrl,
     });
 
     await db
       .update(schema.orders)
-      .set({ stripeCheckoutSessionId: checkoutSession.id })
+      .set({ paypalOrderId: paypalOrder.paypalOrderId })
       .where(eq(schema.orders.id, order.id));
 
     await recordAuditLog({
       actorUserId: sessionData?.user?.id || null,
       entityType: "order",
       entityId: order.id,
-      action: "checkout_session_created",
-      metadata: { orderCode, stripeSessionId: checkoutSession.id },
+      action: "paypal_order_created",
+      metadata: { orderCode, paypalOrderId: paypalOrder.paypalOrderId },
     });
 
     return Response.json({
-      checkoutUrl: checkoutSession.url,
+      checkoutUrl: paypalOrder.approveUrl,
       orderCode,
+      paypalOrderId: paypalOrder.paypalOrderId,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Checkout creation error:", error);
     return Response.json(
-      { error: "Unable to initialize Stripe Checkout. Please verify configuration or try again." },
+      {
+        error:
+          error?.message ||
+          "Unable to initialize PayPal Checkout. Please verify PayPal configuration or try again.",
+      },
       { status: 500 },
     );
   }
 }
 
 /**
- * Authoritative server-side verification for /checkout/success:
- * Never trusts query params alone—verifies payment_status directly with Stripe API
- * and fulfills idempotently if webhook delivery is still in flight.
+ * Authoritative server-side verification & capture for /checkout/success:
+ * Never trusts query params alone—verifies/captures directly via PayPal REST API
+ * and fulfills idempotently alongside webhooks.
  */
 export async function GET(request: NextRequest) {
   try {
-    const sessionId = request.nextUrl.searchParams.get("session_id");
-    if (!sessionId) {
-      return Response.json({ error: "Missing session_id" }, { status: 400 });
+    const token =
+      request.nextUrl.searchParams.get("token") ||
+      request.nextUrl.searchParams.get("order_id");
+    const subscriptionId = request.nextUrl.searchParams.get("subscription_id");
+    const orderCodeParam = request.nextUrl.searchParams.get("order_code");
+
+    if (!token && !subscriptionId) {
+      return Response.json(
+        { error: "Missing PayPal token or subscription reference." },
+        { status: 400 },
+      );
     }
 
     const db = getDb();
-    const stripe = getStripe();
-    const stripeSession = await stripe.checkout.sessions.retrieve(sessionId);
+    let order: (typeof schema.orders.$inferSelect) | undefined;
+    let paypalStatus = "PENDING";
 
-    const orderId = stripeSession.metadata?.orderId;
-    if (!orderId) {
-      return Response.json({ error: "Order metadata not found" }, { status: 404 });
+    if (subscriptionId) {
+      const sub = await getPayPalSubscription(subscriptionId);
+      paypalStatus = sub.status;
+
+      if (sub.customOrderId) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.id, sub.customOrderId))
+          .limit(1);
+      }
+      if (!order) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.paypalOrderId, subscriptionId))
+          .limit(1);
+      }
+      if (!order && orderCodeParam) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.orderCode, orderCodeParam))
+          .limit(1);
+      }
+      if (!order) {
+        return Response.json({ error: "Order not found" }, { status: 404 });
+      }
+
+      if (sub.status === "ACTIVE" && order.status !== "paid") {
+        await fulfillPaidOrder({
+          orderId: order.id,
+          payerId: sub.payerId,
+          transactionId: `${sub.id}-initial`,
+          paypalOrderId: sub.id,
+          subscriptionId: sub.id,
+          paypalPlanId: sub.planId,
+          nextBillingTime: sub.nextBillingTime,
+          amountPaidCents: sub.lastPaymentAmountCents ?? order.totalCents,
+          currency: sub.lastPaymentCurrency ?? order.currency,
+        });
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.id, order.id))
+          .limit(1);
+      }
+    } else if (token) {
+      let ppOrder = await getPayPalOrder(token);
+      if (ppOrder.status === "APPROVED") {
+        ppOrder = await capturePayPalOrder(token);
+      }
+      paypalStatus = ppOrder.status;
+
+      if (ppOrder.customOrderId) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.id, ppOrder.customOrderId))
+          .limit(1);
+      }
+      if (!order) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.paypalOrderId, ppOrder.id))
+          .limit(1);
+      }
+      if (!order && orderCodeParam) {
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.orderCode, orderCodeParam))
+          .limit(1);
+      }
+      if (!order) {
+        return Response.json({ error: "Order not found" }, { status: 404 });
+      }
+
+      if (ppOrder.status === "COMPLETED" && order.status !== "paid") {
+        await fulfillPaidOrder({
+          orderId: order.id,
+          payerId: ppOrder.payerId,
+          transactionId: ppOrder.captureId || ppOrder.id,
+          paypalOrderId: ppOrder.id,
+          amountPaidCents: ppOrder.amountCents ?? order.totalCents,
+          currency: ppOrder.currency ?? order.currency,
+        });
+        [order] = await db
+          .select()
+          .from(schema.orders)
+          .where(eq(schema.orders.id, order.id))
+          .limit(1);
+      }
     }
-
-    let [order] = await db
-      .select()
-      .from(schema.orders)
-      .where(eq(schema.orders.id, orderId))
-      .limit(1);
 
     if (!order) {
       return Response.json({ error: "Order not found" }, { status: 404 });
-    }
-
-    if (stripeSession.payment_status === "paid" && order.status !== "paid") {
-      await fulfillPaidOrderFromStripe({
-        orderId: order.id,
-        stripeCustomerId:
-          typeof stripeSession.customer === "string"
-            ? stripeSession.customer
-            : stripeSession.customer?.id || null,
-        stripePaymentIntentId:
-          typeof stripeSession.payment_intent === "string"
-            ? stripeSession.payment_intent
-            : null,
-        stripeSubscriptionId:
-          typeof stripeSession.subscription === "string"
-            ? stripeSession.subscription
-            : null,
-        amountPaidCents: stripeSession.amount_total,
-        currency: stripeSession.currency,
-      });
-
-      [order] = await db
-        .select()
-        .from(schema.orders)
-        .where(eq(schema.orders.id, orderId))
-        .limit(1);
     }
 
     const [project] = await db
@@ -313,7 +414,7 @@ export async function GET(request: NextRequest) {
     return Response.json({
       orderCode: order.orderCode,
       status: order.status,
-      stripePaymentStatus: stripeSession.payment_status,
+      paypalStatus,
       currency: order.currency,
       totalCents: order.totalCents,
       email: billing.email || "",
@@ -321,9 +422,9 @@ export async function GET(request: NextRequest) {
       project: project || null,
     });
   } catch (error) {
-    console.error("Checkout verification error:", error);
+    console.error("PayPal checkout verification error:", error);
     return Response.json(
-      { error: "Unable to verify payment status right now." },
+      { error: "Unable to verify PayPal payment status right now." },
       { status: 500 },
     );
   }

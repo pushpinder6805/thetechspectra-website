@@ -137,14 +137,17 @@ export async function canAccessProject(
 }
 
 /**
- * Idempotent fulfillment pipeline executed by the verified Stripe webhook:
+ * Idempotent fulfillment pipeline executed after verified PayPal checkout/webhook:
  * Payment confirmed -> Order + Invoice -> Organization/Business/Location -> Project + Phases + Tasks.
  */
-export async function fulfillPaidOrderFromStripe(params: {
+export async function fulfillPaidOrder(params: {
   orderId: string;
-  stripeCustomerId?: string | null;
-  stripePaymentIntentId?: string | null;
-  stripeSubscriptionId?: string | null;
+  payerId?: string | null;
+  transactionId?: string | null;
+  paypalOrderId?: string | null;
+  subscriptionId?: string | null;
+  paypalPlanId?: string | null;
+  nextBillingTime?: Date | null;
   amountPaidCents?: number | null;
   currency?: string | null;
   hostedInvoiceUrl?: string | null;
@@ -181,24 +184,26 @@ export async function fulfillPaidOrderFromStripe(params: {
     .update(schema.orders)
     .set({
       status: "paid",
-      stripeCustomerId: params.stripeCustomerId || order.stripeCustomerId,
+      paypalOrderId: params.paypalOrderId || order.paypalOrderId,
+      paypalPayerId: params.payerId || order.paypalPayerId,
       updatedAt: new Date(),
     })
     .where(eq(schema.orders.id, order.id));
 
   // 2. Payment record (idempotent on providerPaymentIntentId)
-  if (params.stripePaymentIntentId) {
+  if (params.transactionId) {
     await db
       .insert(schema.payments)
       .values({
         orderId: order.id,
-        provider: "stripe",
-        providerPaymentIntentId: params.stripePaymentIntentId,
+        provider: "paypal",
+        providerPaymentIntentId: params.transactionId,
+        providerChargeId: params.paypalOrderId || params.subscriptionId || null,
         status: "paid",
         amountCents: params.amountPaidCents ?? order.totalCents,
         currency: (params.currency || order.currency).toUpperCase(),
         paidAt: new Date(),
-        rawSummary: { stripeCustomerId: params.stripeCustomerId },
+        rawSummary: { payerId: params.payerId || null },
       })
       .onConflictDoNothing();
   } else {
@@ -210,7 +215,8 @@ export async function fulfillPaidOrderFromStripe(params: {
     if (existingPayment.length === 0) {
       await db.insert(schema.payments).values({
         orderId: order.id,
-        provider: "stripe",
+        provider: "paypal",
+        providerChargeId: params.paypalOrderId || params.subscriptionId || null,
         status: "paid",
         amountCents: params.amountPaidCents ?? order.totalCents,
         currency: (params.currency || order.currency).toUpperCase(),
@@ -360,19 +366,21 @@ export async function fulfillPaidOrderFromStripe(params: {
   const packageSlug = item?.packageSlug || "business-optimize";
   const pkgDef = getPackageBySlug(packageSlug);
 
-  if (params.stripeSubscriptionId) {
+  if (params.subscriptionId) {
     await db
       .insert(schema.subscriptions)
       .values({
         organizationId,
         orderId: order.id,
-        stripeSubscriptionId: params.stripeSubscriptionId,
-        stripeCustomerId: params.stripeCustomerId || null,
+        paypalSubscriptionId: params.subscriptionId,
+        paypalPlanId: params.paypalPlanId || null,
+        paypalPayerId: params.payerId || null,
         packageSlug,
         currency: order.currency,
         amountCents: order.totalCents,
         status: "active",
         currentPeriodStart: new Date(),
+        currentPeriodEnd: params.nextBillingTime || null,
       })
       .onConflictDoNothing();
   }

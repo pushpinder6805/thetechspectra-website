@@ -130,8 +130,9 @@ export default function CheckoutView({
 
         <h2>Order &amp; business details</h2>
         <p className="form-intro">
-          Payment is processed securely through Stripe Hosted Checkout. Once
-          confirmed, your client portal project is generated automatically.
+          Payment is processed securely through PayPal (PayPal balance or
+          Debit/Credit Card). Once confirmed, your client portal project is
+          generated automatically.
         </p>
 
         <div className="form-grid">
@@ -432,8 +433,8 @@ export default function CheckoutView({
           style={{ width: "100%" }}
         >
           {loading
-            ? "Connecting to Stripe Checkout…"
-            : `Continue to Secure Stripe Checkout (${formatCents(totalCents, currency)}${pkg.billingType === "recurring" ? "/mo" : ""})`}
+            ? "Connecting to PayPal Checkout…"
+            : `Continue to PayPal Checkout (${formatCents(totalCents, currency)}${pkg.billingType === "recurring" ? "/mo" : ""})`}
           {!loading && <Icon size={16} />}
         </button>
 

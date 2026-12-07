@@ -364,7 +364,7 @@ export default function AdminPortal() {
           {projects.length === 0 ? (
             <div className="portal-card">
               <p style={{ fontSize: 14 }}>
-                No projects provisioned yet. Completed Stripe checkouts automatically
+                No projects provisioned yet. Completed PayPal checkouts automatically
                 create projects here.
               </p>
             </div>
@@ -858,7 +858,7 @@ export default function AdminPortal() {
       {tab === "finance" && (
         <div style={{ display: "grid", gap: 20 }}>
           <div className="portal-card">
-            <h3>Orders &amp; Stripe Webhooks</h3>
+            <h3>Orders &amp; PayPal Webhooks</h3>
             <div className="p2-table-wrap" style={{ marginTop: 12 }}>
               <table className="p2-table">
                 <thead>
