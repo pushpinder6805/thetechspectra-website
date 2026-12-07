@@ -14,8 +14,13 @@ export default function BookConsultationPage({
 }: {
   searchParams?: { country?: string; need?: string; locations?: string };
 }) {
-  const calcomUrl =
-    process.env.NEXT_PUBLIC_CALCOM_LINK || businessConfig.calcomUrl || "";
+  const calcom15MinUrl =
+    businessConfig.calcom15MinUrl || "https://cal.com/thetechspectra/15min";
+  const calcom30MinUrl =
+    process.env.NEXT_PUBLIC_CALCOM_LINK ||
+    businessConfig.calcom30MinUrl ||
+    businessConfig.calcomUrl ||
+    "https://cal.com/thetechspectra/30min";
 
   return (
     <section className="section inner-page">
@@ -34,7 +39,8 @@ export default function BookConsultationPage({
           defaultCountry={searchParams?.country || "US"}
           defaultNeed={searchParams?.need || "poor_visibility"}
           defaultLocations={Number(searchParams?.locations || 1)}
-          calcomUrl={calcomUrl}
+          calcom15MinUrl={calcom15MinUrl}
+          calcom30MinUrl={calcom30MinUrl}
         />
       </div>
     </section>

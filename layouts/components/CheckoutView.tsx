@@ -480,8 +480,14 @@ export default function CheckoutView({
         <div className="p2-banner-note" style={{ marginTop: 16 }}>
           <Icon name="shield" size={17} />
           <div>
-            <strong>Stripe Sandbox / Live Billing:</strong>{" "}
-            {businessConfig.refundPolicy.oneTimeBeforeWork}
+            <strong>
+              {pkg.billingType === "recurring"
+                ? "Monthly Subscription Policy:"
+                : "One-Time Refund Guarantee:"}
+            </strong>{" "}
+            {pkg.billingType === "recurring"
+              ? businessConfig.refundPolicy.monthlySubscription
+              : businessConfig.refundPolicy.oneTimeBeforeWork}
           </div>
         </div>
       </aside>

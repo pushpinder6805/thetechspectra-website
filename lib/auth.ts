@@ -219,6 +219,30 @@ export async function getServerSession() {
       .limit(1);
 
     if (!dbUser) return null;
+
+    if (
+      dbUser.email &&
+      getConfiguredAdminEmails().includes(dbUser.email.trim().toLowerCase()) &&
+      dbUser.role !== "super_admin"
+    ) {
+      await syncUserPostAuth({
+        id: dbUser.id,
+        email: dbUser.email,
+        name: dbUser.name,
+      });
+      const [promoted] = await db
+        .select()
+        .from(schema.user)
+        .where(eq(schema.user.id, sessionData.user.id))
+        .limit(1);
+      if (promoted) {
+        return {
+          session: sessionData.session,
+          user: promoted,
+        };
+      }
+    }
+
     return {
       session: sessionData.session,
       user: dbUser,

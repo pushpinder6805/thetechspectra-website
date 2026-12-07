@@ -16,7 +16,8 @@ export default function RefundPolicyPage() {
           <span className="eyebrow">BILLING &amp; CANCELLATIONS</span>
           <h1>Refund &amp; Cancellation Policy</h1>
           <p>
-            Effective December 2026 • {businessConfig.legalEntityName}
+            Effective December 2026 • {businessConfig.legalEntityName} •{" "}
+            {businessConfig.billingAddress}
           </p>
         </div>
 
@@ -28,14 +29,14 @@ export default function RefundPolicyPage() {
               {businessConfig.refundPolicy.oneTimeBeforeWork}
             </li>
             <li>
-              <strong>After specialist work has started:</strong>{" "}
+              <strong>Once specialist work is in progress:</strong>{" "}
               {businessConfig.refundPolicy.oneTimeInProgress}
             </li>
             <li>
-              <strong>External outcomes:</strong> Fees compensate professional
-              audit, setup, optimization, and documentation work—therefore
-              completed work is not contingent on Google verification or ranking
-              decisions.
+              <strong>External platform decisions:</strong> Service fees compensate
+              professional audit, setup guidance, optimization execution, and manual
+              deliverables—completed work is not contingent on Google LLC verification
+              or ranking outcomes.
             </li>
           </ul>
 
@@ -49,7 +50,11 @@ export default function RefundPolicyPage() {
             <a href={`mailto:${businessConfig.supportEmail}`}>
               {businessConfig.supportEmail}
             </a>{" "}
-            with your Order ID (`ORD-2026-...`) and Project ID.
+            with your Order ID (<code>ORD-2026-...</code>) and Project ID.
+          </p>
+          <p>
+            <strong>Billing Entity:</strong> {businessConfig.legalEntityName},{" "}
+            {businessConfig.billingAddress}.
           </p>
         </div>
       </div>

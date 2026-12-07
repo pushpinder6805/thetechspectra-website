@@ -7,12 +7,14 @@ export default function ConsultationBookingForm({
   defaultCountry = "US",
   defaultNeed = "poor_visibility",
   defaultLocations = 1,
-  calcomUrl = "",
+  calcom15MinUrl = "https://cal.com/thetechspectra/15min",
+  calcom30MinUrl = "https://cal.com/thetechspectra/30min",
 }: {
   defaultCountry?: string;
   defaultNeed?: string;
   defaultLocations?: number;
-  calcomUrl?: string;
+  calcom15MinUrl?: string;
+  calcom30MinUrl?: string;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -280,27 +282,40 @@ export default function ConsultationBookingForm({
           </li>
         </ul>
 
-        {calcomUrl ? (
-          <div style={{ marginTop: 20 }}>
+        <div style={{ marginTop: 20, display: "grid", gap: 10 }}>
+          {calcom15MinUrl && (
             <a
-              href={calcomUrl}
+              href={calcom15MinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+              style={{ width: "100%", justifyContent: "space-between" }}
+            >
+              <span>15-Min Discovery / Audit Call</span>
+              <Icon size={16} />
+            </a>
+          )}
+          {calcom30MinUrl && (
+            <a
+              href={calcom30MinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
-              style={{ width: "100%" }}
+              style={{ width: "100%", justifyContent: "space-between" }}
             >
-              Pick Instant Cal.com Slot <Icon size={16} />
+              <span>30-Min Strategy Consultation</span>
+              <Icon size={16} />
             </a>
+          )}
+        </div>
+
+        <div className="p2-banner-note" style={{ marginTop: 16 }}>
+          <Icon name="calendar" size={18} />
+          <div>
+            Submit the form to log your case details in our CRM, then pick a
+            15-minute discovery or 30-minute deep-dive Cal.com slot above.
           </div>
-        ) : (
-          <div className="p2-banner-note" style={{ marginTop: 16 }}>
-            <Icon name="calendar" size={18} />
-            <div>
-              Submitting the form records your lead and appointment request
-              directly in our agency CRM and emails your confirmation.
-            </div>
-          </div>
-        )}
+        </div>
       </aside>
     </div>
   );

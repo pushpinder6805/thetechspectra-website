@@ -4,6 +4,7 @@ import { getDb, schema } from "@db/index";
 import { generateCode, recordAuditLog } from "@lib/workflows";
 import { recommendPackage, type CountryCode } from "@lib/catalog";
 import { sendTransactionalEmail, getAgencyNotificationEmail } from "@lib/mailer";
+import businessConfig from "@config/business.json";
 
 export const runtime = "nodejs";
 
@@ -78,6 +79,13 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
+    const hasCalcom = Boolean(
+      process.env.NEXT_PUBLIC_CALCOM_LINK ||
+        businessConfig.calcom15MinUrl ||
+        businessConfig.calcom30MinUrl ||
+        businessConfig.calcomUrl,
+    );
+
     const [appointment] = await db
       .insert(schema.appointments)
       .values({
@@ -86,7 +94,7 @@ export async function POST(request: NextRequest) {
         email: input.email.toLowerCase(),
         timezone: input.timezone,
         preferredWindow: input.preferredWindow || "Next available business slot",
-        provider: process.env.NEXT_PUBLIC_CALCOM_LINK ? "calcom" : "internal",
+        provider: hasCalcom ? "calcom" : "internal",
         status: "scheduled",
         notes: input.notes || null,
       })
@@ -109,6 +117,10 @@ export async function POST(request: NextRequest) {
         `Timezone: ${input.timezone}`,
         `Preferred slot: ${input.preferredWindow || "Next available slot"}`,
         `Preliminary recommendation: ${recommendation.headline}`,
+        "",
+        "Prefer to lock in a live time right now?",
+        `• 15-min Discovery Call: ${businessConfig.calcom15MinUrl || "https://cal.com/thetechspectra/15min"}`,
+        `• 30-min Strategy Consultation: ${businessConfig.calcom30MinUrl || "https://cal.com/thetechspectra/30min"}`,
         "",
         "Our specialist will confirm your Google Meet calendar invitation shortly.",
       ].join("\n"),

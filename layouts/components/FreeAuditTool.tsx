@@ -295,9 +295,14 @@ export default function FreeAuditTool() {
                   : "Schedule Consultation"}
                 <Icon size={16} />
               </Link>
-              <Link className="btn btn-secondary" href="/book-consultation">
-                Book Consultation
-              </Link>
+              <a
+                className="btn btn-secondary"
+                href="https://cal.com/thetechspectra/15min"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                15-Min Cal.com Review
+              </a>
             </div>
           </div>
         )}

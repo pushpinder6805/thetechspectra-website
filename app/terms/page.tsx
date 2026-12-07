@@ -16,7 +16,8 @@ export default function TermsPage() {
           <span className="eyebrow">SERVICE AGREEMENT</span>
           <h1>Terms &amp; Conditions</h1>
           <p>
-            Effective December 2026 • {businessConfig.legalEntityName}
+            Effective December 2026 • {businessConfig.legalEntityName} •{" "}
+            {businessConfig.billingAddress}
           </p>
         </div>
 
@@ -53,6 +54,16 @@ export default function TermsPage() {
 
           <h2>6. Metrics &amp; reporting disclaimer</h2>
           <p>{businessConfig.disclosures.metricsDisclaimer}</p>
+
+          <h2>7. Billing entity &amp; contact</h2>
+          <p>
+            Services are provided by {businessConfig.legalEntityName},{" "}
+            {businessConfig.billingAddress}. Support &amp; notices:{" "}
+            <a href={`mailto:${businessConfig.supportEmail}`}>
+              {businessConfig.supportEmail}
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

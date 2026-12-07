@@ -1,21 +1,23 @@
 {
   "brandName": "TheTechSpectra",
-  "legalEntityName": "TheTechSpectra",
+  "legalEntityName": "THETECHSPECTRA",
   "siteUrl": "https://www.thetechspectra.com",
   "supportEmail": "contact@thetechspectra.com",
   "notificationToEmail": "semrushn@gmail.com",
-  "billingAddress": "United States & Canada Remote Delivery • Registered Billing Address Pending Final Entity Confirmation",
-  "calcomUrl": "",
+  "billingAddress": "Meerpur Kotla, Tehsil Nahan, Sirmour, HP, India",
+  "calcomUrl": "https://cal.com/thetechspectra/30min",
+  "calcom15MinUrl": "https://cal.com/thetechspectra/15min",
+  "calcom30MinUrl": "https://cal.com/thetechspectra/30min",
   "defaultAdminEmails": ["pinder.chaudhary@gmail.com"],
   "disclosures": {
-    "independentAgency": "TheTechSpectra is an independent local visibility and software consultancy, not affiliated with or endorsed by Google LLC. Google Business Profile itself is a free product provided by Google; our fees cover professional setup assistance, optimization, local SEO execution, project management, and ongoing reporting.",
+    "independentAgency": "THETECHSPECTRA (TheTechSpectra) is an independent local visibility and software consultancy, not affiliated with or endorsed by Google LLC. Google Business Profile itself is a free product provided by Google; our fees cover professional setup assistance, optimization, local SEO execution, project management, and ongoing reporting.",
     "noGuarantees": "Google controls listing verification methods, reinstatement reviews, and search/Maps rankings. We do not guarantee Google verification approval, reinstatement outcomes, top-three Map Pack rankings, or specific sales volume.",
     "ownershipAndAccess": "Clients retain primary ownership or co-ownership of their Google Business Profile at all times. We request only delegated Manager access and never ask for Google passwords, OTPs, recovery codes, or verification PINs.",
     "metricsDisclaimer": "Reported profile views, call clicks, website clicks, and tracked keywords reflect visibility and engagement indicators only—clicks are not confirmed sales."
   },
   "refundPolicy": {
-    "oneTimeBeforeWork": "Full refund if cancelled before Phase 1 onboarding review and profile implementation begin.",
-    "oneTimeInProgress": "Once specialist audit, setup, or optimization work has started, refunds are prorated for unstarted deliverables only; completed phase work and third-party costs are non-refundable.",
-    "monthlySubscription": "Business Growth monthly plans carry no mandatory long-term lock-in and can be cancelled any time before the next billing cycle. On cancellation, billing stops for future periods, all deliverables/reports are handed over, and agency manager access is removed promptly."
+    "oneTimeBeforeWork": "100% full refund within 14 days of purchase if cancelled in writing before onboarding review, audit analysis, or profile implementation work has begun.",
+    "oneTimeInProgress": "Once specialist work is underway on Business Launch or Business Optimize, refunds are prorated strictly for unstarted phases and undelivered milestones; completed audit reports, setup/optimization work, documentation, and third-party costs are non-refundable. No refunds apply after all ordered phases are completed and delivered.",
+    "monthlySubscription": "Business Growth monthly management carries no mandatory long-term contract or lock-in. You may cancel any time via your Stripe Billing Portal or a Support Queue ticket at least 48 hours before your next renewal date. Future recurring charges stop immediately, deliverables for the paid cycle remain accessible, and delegated Manager access is removed promptly. Active monthly cycles already underway are non-refundable except for duplicate billing or documented non-delivery."
   }
 }

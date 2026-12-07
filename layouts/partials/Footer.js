@@ -1,11 +1,15 @@
 import Logo from "@components/Logo";
 import Social from "@components/Social";
+import businessConfig from "@config/business.json";
 import config from "@config/config.json";
 import menu from "@config/menu.json";
 import social from "@config/social.json";
 import { markdownify } from "@lib/utils/textConverter";
 import Link from "next/link";
 export default function Footer() {
+  const hasSocial = Object.values(social).some(
+    (v) => typeof v === "string" && v.trim().length > 0,
+  );
   return (
     <footer className="site-footer">
       <div className="container">
@@ -13,7 +17,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo />
             <p>{config.params.footer_content}</p>
-            <Social source={social} className="social-icons" />
+            {hasSocial && <Social source={social} className="social-icons" />}
           </div>
           {menu.footer.map((col) => (
             <div key={col.name}>
@@ -30,7 +34,9 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           {markdownify(config.params.copyright, "p")}
-          <span>Thoughtfully designed. Carefully built.</span>
+          <span>
+            {businessConfig.legalEntityName} • {businessConfig.billingAddress}
+          </span>
         </div>
       </div>
     </footer>
