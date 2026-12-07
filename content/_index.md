@@ -1,60 +1,66 @@
 ---
 banner:
-  title: Thoughtful design. Powerful code. Real possibilities.
-  content: We turn ambitious ideas into websites, applications, and software that people love to use. Designed with purpose. Built to grow with your business.
+  title: Thoughtful design. Powerful code. Real growth.
+  content: We build fast websites, custom software, and AI workflows—and now offer productized Google Business Profile & Local SEO services with a transparent client portal.
   image: /images/banner-art.svg
   button:
     enable: true
-    label: "Start your project"
-    link: "/contact"
+    label: "Explore GBP & Local SEO"
+    link: "/google-business-profile-services"
 
 # feature
 feature:
   title: Big ambitions. Beautifully engineered.
   features:
+  - name: Google Business Profile & Maps SEO
+    symbol: globe
+    content: Fixed-price GBP setup, optimization, and ongoing local visibility management with a transparent client portal.
+    link: /google-business-profile-services
   - name: Website development
     symbol: globe
     content: Fast, accessible websites that tell your story and turn first impressions into lasting connections.
-  - name: Web applications
+    link: /local-seo-services
+  - name: Web applications & portals
     symbol: app
     content: From customer portals to powerful dashboards, intuitive tools built around the way your business works.
+    link: /dashboard
   - name: Custom software
     symbol: code
     content: Purpose-built systems that simplify operations, solve complex challenges, and scale alongside you.
-  - name: Mobile applications
-    symbol: phone
-    content: Thoughtful mobile experiences that put your product in people’s hands, wherever they go.
-  - name: Game development
-    symbol: game
-    content: Bring interactive worlds to life with engaging mechanics, considered design, and dependable performance.
+    link: /contact
+  - name: AI integrations & agents
+    symbol: spark
+    content: Connect leading AI models to your business rules, documents, and internal tools cleanly.
+    link: /ai-integration
   - name: SaaS integrations
     symbol: integration
-    content: Connect your platforms, automate the repetitive work, and make your tools work better together.
+    content: Connect your platforms, automate repetitive work, and make your tools work better together.
+    link: /contact
 
 # services
 services:
-  - title: "Digital products, built end to end."
-    content: "We are a full-stack development and digital solutions company specializing in modern web applications, mobile apps, and high-performance backend systems. Our services combine clean coding, smart UI/UX, and seamless cloud integrations to deliver scalable products. From concept to deployment, we help businesses automate workflows, strengthen online presence, and achieve measurable growth with tailored strategies and cutting-edge technology."
+  - title: "Google Business Profile & Local Visibility, productized."
+    content: "Eligible local businesses across the US and Canada can choose fixed-scope Business Launch (US$199 / CA$279), Business Optimize (US$399 / CA$549), or Business Growth (US$299/mo / CA$399/mo). Track every phase, review uploaded PDF/Excel snapshots, request tasks, and collaborate inside your portal."
     images:
       - "/images/service-slide-1.png"
       - "/images/service-slide-2.png"
       - "/images/service-slide-3.png"
     button:
       enable: true
-      label: Talk to our team
-      link: /contact
+      label: See packages & pricing
+      link: /pricing
 
-  - title: "Security woven into every layer."
-    content: "We specialize in delivering advanced cybersecurity solutions to protect your business from evolving digital threats. Our team provides vulnerability assessments, penetration testing, secure infrastructure setup, and compliance consulting. With proactive monitoring and modern defense frameworks, we ensure your data, applications, and networks remain safe against cyberattacks and unauthorized access."
+  - title: "Security & ownership built into every workflow."
+    content: "Clients retain primary ownership of their Google Business Profile and digital assets at all times—we use delegated Manager access only, never collecting passwords or OTPs. Private onboarding files and reports are stored in encrypted private storage."
     images:
       - "/images/service-slide-1.png"
     button:
       enable: true
-      label: Talk to our team
-      link: /contact
+      label: Review our standards
+      link: /privacy-policy
 
-  - title: "Expertise that works together."
-    content: "Our team consists of dedicated developers, designers, and strategists with years of experience across diverse industries. We collaborate efficiently to deliver tailored digital solutions—from full-stack web development to cloud architecture and security optimization. Each member brings deep technical expertise and creative problem-solving to ensure every project exceeds expectations."
+  - title: "Digital products, built end to end."
+    content: "We are a full-stack development and digital solutions company specializing in modern web applications, local SEO architecture, mobile apps, and backend integrations. From concept to deployment, we help businesses automate workflows and achieve measurable visibility."
     images:
       - "/images/service-slide-1.png"
       - "/images/service-slide-2.png"
@@ -65,15 +71,15 @@ services:
       link: /contact
 
   - title: "A partnership beyond the launch."
-    content: "We differentiate ourselves through innovation, transparency, and a client-first approach. Our commitment goes beyond development—we focus on building long-term partnerships and delivering measurable business impact. Every solution we craft blends cutting-edge technology with a deep understanding of your goals, setting us apart in quality, reliability, and execution."
+    content: "We differentiate ourselves through transparency, clear deliverables, and a client-first approach. Whether launching a custom platform or managing monthly local visibility, every milestone includes real evidence and clear next actions."
     images:
       - "/images/service-slide-1.png"
       - "/images/service-slide-2.png"
       - "/images/service-slide-3.png"
     button:
       enable: true
-      label: Talk to our team
-      link: /contact
+      label: Run a free audit
+      link: /free-business-profile-audit
 
 principles:
   title: Built on the details that matter.
@@ -81,36 +87,36 @@ principles:
   - name: "Clean Code"
     icon: "/images/code.svg"
     content: "We follow industry best practices to write modular, readable, and maintainable code that ensures long-term stability and scalability."
-  - name: "Object Oriented"
+  - name: "Modular Architecture"
     icon: "/images/oop.svg"
-    content: "Our development approach emphasizes reusable, well-structured, and efficient object-oriented programming to keep your system organized and future-proof."
-  - name: "24h Service"
+    content: "Well-structured, testable systems and relational schemas designed so workflows, permissions, and integrations stay easy to evolve."
+  - name: "Dedicated Support"
     icon: "/images/user-clock.svg"
-    content: "Round-the-clock support to handle bugs, updates, and maintenance so your business stays online and running smoothly at all times."
-  - name: "Value for Money"
+    content: "Structured ticket queues, approval tracking, and responsive specialist communication inside your workspace."
+  - name: "Transparent Pricing"
     icon: "/images/love.svg"
-    content: "We deliver premium-quality solutions at transparent and competitive prices—maximizing your ROI with no hidden costs."
-  - name: "Faster Response"
+    content: "Clear fixed-scope packages and exclusions with honest disclosures—no hidden fees or unrealistic ranking promises."
+  - name: "Fast Execution"
     icon: "/images/speedometer.svg"
-    content: "Our agile workflow ensures quick communication, fast issue resolution, and accelerated project delivery timelines."
-  - name: "Cloud Support"
+    content: "Clear phase targets, structured onboarding wizards, and visible status tracking from day one."
+  - name: "Cloud & SEO Ready"
     icon: "/images/cloud.svg"
-    content: "Full support for AWS, Google Cloud, and Azure with seamless integration, deployment, and scalability for your web applications."
+    content: "Built on modern Vercel, Postgres, and technical SEO foundations so both web apps and local landing pages load fast."
 
 
 # workflow
 workflow:
   title: "Great work starts with a clear process."
   image: "/images/banner.svg"
-  description: "A collaborative journey with clear decisions, thoughtful feedback, and no guesswork about what comes next."
+  description: "From free preliminary audit to structured onboarding, phased execution, and transparent client approval."
 
 # call_to_action
 call_to_action:
-  title: Your next chapter starts with an idea.
-  content: Partner with us to build fast, secure, and scalable digital solutions that help your business grow. From design to deployment, we handle everything with precision and transparency.
+  title: Ready to grow your local visibility or build something new?
+  content: Run a free preliminary business audit, compare our US & Canada Google Business Profile packages, or book a consultation with our specialists.
   image: '/images/cta.svg'
   button:
     enable: true
-    label: "Contact Us"
-    link: "/contact"
+    label: "Run Free Audit"
+    link: "/free-business-profile-audit"
 ---

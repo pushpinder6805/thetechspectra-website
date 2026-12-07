@@ -253,19 +253,36 @@ button:active,
 .nav-details {
   position: relative;
 }
+.nav-details summary {
+  cursor: pointer;
+  list-style: none;
+}
+.nav-details summary::-webkit-details-marker {
+  display: none;
+}
 .nav-details ul {
   position: absolute;
   top: 100%;
-  min-width: 180px;
+  left: 0;
+  z-index: 70;
+  min-width: 245px;
   border: 1px solid var(--line);
   background: #fff;
   border-radius: 12px;
-  padding: 12px;
+  padding: 10px;
   box-shadow: var(--shadow);
 }
 .nav-details ul a {
   display: block;
-  padding: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.nav-details ul a:hover {
+  background: #f0f5ef;
+  color: var(--accent);
 }
 .hero {
   background: radial-gradient(ellipse at 85% 30%, #e8eee2 0, transparent 55%);
@@ -349,7 +366,7 @@ button:active,
   color: #58695f;
 }
 .product-scene {
-  height: 480px;
+  height: 520px;
   position: relative;
   animation: fade-up 0.8s 0.1s ease both;
   min-width: 0;
@@ -372,7 +389,7 @@ button:active,
   position: absolute;
   left: 0;
   right: 10px;
-  top: 52px;
+  top: 20px;
   background: #fff;
   border: 1px solid #d3dcd2;
   border-radius: 13px;
@@ -445,7 +462,7 @@ button:active,
 }
 .sidebar-bottom {
   position: absolute;
-  bottom: 14px;
+  bottom: 44px;
   font-size: 6px;
   color: #59645c;
   padding: 0 6px;
@@ -566,12 +583,12 @@ button:active,
 }
 .code-float {
   position: absolute;
-  left: -14px;
-  bottom: 49px;
+  left: -10px;
+  bottom: 34px;
   z-index: 2;
   background: #193d30;
   color: #c0d7cb;
-  padding: 17px 21px;
+  padding: 15px 19px;
   border-radius: 10px;
   box-shadow: 0 16px 24px -12px #163a3044;
   transform: rotate(-3deg);
@@ -668,7 +685,7 @@ button:active,
 }
 .scene-caption {
   position: absolute;
-  bottom: 8px;
+  bottom: 2px;
   left: 14px;
   right: 4px;
   display: flex;
@@ -945,6 +962,7 @@ button:active,
   width: 32px;
   height: 32px;
   background: #fff;
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -952,7 +970,7 @@ button:active,
 .social-icons li a svg {
   height: 15px;
   width: 15px;
-  fill: var(--accent);
+  fill: currentColor;
 }
 .footer-bottom {
   display: flex;
@@ -1482,10 +1500,13 @@ dialog[open] {
     top: calc(100% - 1px);
     left: 0;
     right: 0;
-    background: var(--canvas);
+    z-index: 65;
+    background: #fafbf8;
     border-bottom: 1px solid var(--line);
     display: none;
     padding: 20px 22px;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
     box-shadow: 0 15px 20px -20px #123a34;
     align-items: stretch;
     gap: 18px;
@@ -1493,7 +1514,8 @@ dialog[open] {
   .navigation.is-open {
     display: flex;
     flex-direction: column;
-    animation: fade-up 0.2s ease;
+    animation: none;
+    opacity: 1;
   }
   .navigation > ul {
     display: flex;
@@ -1517,6 +1539,9 @@ dialog[open] {
   }
   .nav-details ul {
     position: static;
+    margin-top: 6px;
+    box-shadow: none;
+    background: #ffffff;
   }
   .hero {
     padding-top: 45px;

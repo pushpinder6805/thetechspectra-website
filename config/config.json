@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "TheTechSpectra",
-    "base_url": "/",
+    "base_url": "https://www.thetechspectra.com",
     "favicon": "/images/favicon.png",
     "logo": "/images/logo.png",
     "logo_width": "41",
@@ -15,18 +15,18 @@
   },
   "nav_button": {
     "enable": true,
-    "label": "Let\u2019s talk",
-    "link": "/contact"
+    "label": "Free Audit",
+    "link": "/free-business-profile-audit"
   },
   "params": {
     "contact_form_action": "/api/contact",
     "tag_manager_id": "",
-    "footer_content": "The software of your thoughts.",
-    "copyright": "Designed and Developed By [Thetechspectra](https://thetechspectra.com/)"
+    "footer_content": "The software of your thoughts — custom digital products, AI integrations, and done-for-you Google Business Profile & Local SEO services.",
+    "copyright": "Designed and Developed By [TheTechSpectra](https://www.thetechspectra.com/)"
   },
   "metadata": {
-    "meta_author": "P Chaudhary",
-    "meta_image": "",
-    "meta_description": "TheTechSpectra builds websites, web applications, custom software, mobile apps, games, and SaaS integrations."
+    "meta_author": "TheTechSpectra",
+    "meta_image": "/images/og-cover.svg",
+    "meta_description": "TheTechSpectra provides Google Business Profile setup, Maps optimization, and Local SEO services for US & Canada alongside custom web apps, software, and AI integrations."
   }
 }

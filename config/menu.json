@@ -5,29 +5,105 @@
       "url": "/"
     },
     {
-      "name": "Blog",
-      "url": "/blogs"
+      "name": "Local SEO & GBP",
+      "url": "/google-business-profile-services",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "GBP Services Hub",
+          "url": "/google-business-profile-services"
+        },
+        {
+          "name": "GBP Setup",
+          "url": "/google-business-profile-setup"
+        },
+        {
+          "name": "GBP Optimization",
+          "url": "/google-business-profile-optimization"
+        },
+        {
+          "name": "GBP Management",
+          "url": "/google-business-profile-management"
+        },
+        {
+          "name": "Google Maps SEO",
+          "url": "/google-maps-seo"
+        },
+        {
+          "name": "Verification Help",
+          "url": "/google-business-verification-help"
+        },
+        {
+          "name": "Reinstatement Help",
+          "url": "/google-business-profile-reinstatement"
+        },
+        {
+          "name": "Local SEO Services",
+          "url": "/local-seo-services"
+        },
+        {
+          "name": "Industries We Serve",
+          "url": "/industries"
+        },
+        {
+          "name": "United States (US$)",
+          "url": "/us"
+        },
+        {
+          "name": "Canada (CA$)",
+          "url": "/ca"
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "url": "/pricing"
     },
     {
       "name": "AI Integration",
       "url": "/ai-integration"
     },
     {
-      "name": "Open Source",
-      "url": "/open-source"
+      "name": "Blog",
+      "url": "/blogs"
     },
     {
-      "name": "Contact",
-      "url": "/contact"
-    },
-    {
-      "name": "FAQ",
-      "url": "/faq"
+      "name": "Client Portal",
+      "url": "/dashboard"
     }
   ],
   "footer": [
     {
-      "name": "Company",
+      "name": "Local Visibility",
+      "menu": [
+        {
+          "text": "GBP Services Hub",
+          "url": "/google-business-profile-services"
+        },
+        {
+          "text": "Pricing & Packages",
+          "url": "/pricing"
+        },
+        {
+          "text": "Free Preliminary Audit",
+          "url": "/free-business-profile-audit"
+        },
+        {
+          "text": "Book Consultation",
+          "url": "/book-consultation"
+        },
+        {
+          "text": "US ($ USD)",
+          "url": "/us"
+        },
+        {
+          "text": "Canada ($ CAD)",
+          "url": "/ca"
+        }
+      ]
+    },
+    {
+      "name": "Engineering & Guides",
       "menu": [
         {
           "text": "AI Integration",
@@ -38,46 +114,45 @@
           "url": "/open-source"
         },
         {
-          "text": "Quick Start",
+          "text": "Industries",
+          "url": "/industries"
+        },
+        {
+          "text": "Blog & Guides",
+          "url": "/blogs"
+        },
+        {
+          "text": "Contact Us",
           "url": "/contact"
         }
       ]
     },
     {
-      "name": "Product",
+      "name": "Portal & Legal",
       "menu": [
         {
-          "text": "Features",
-          "url": "/#services"
+          "text": "Client Portal",
+          "url": "/dashboard"
         },
         {
-          "text": "Platform",
-          "url": "/#expertise"
+          "text": "Agency Admin",
+          "url": "/admin"
         },
-        {
-          "text": "AI Integration",
-          "url": "/ai-integration"
-        },
-        {
-          "text": "Open Source",
-          "url": "/open-source"
-        }
-      ]
-    },
-    {
-      "name": "Support",
-      "menu": [
         {
           "text": "FAQ",
           "url": "/faq"
         },
         {
           "text": "Privacy Policy",
-          "url": "#"
+          "url": "/privacy-policy"
         },
         {
           "text": "Terms & Conditions",
-          "url": "#"
+          "url": "/terms"
+        },
+        {
+          "text": "Refund Policy",
+          "url": "/refund-policy"
         }
       ]
     }

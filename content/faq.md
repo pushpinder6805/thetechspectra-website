@@ -3,29 +3,24 @@ title: Frequently Asked Questions
 layout: faq
 draft: false
 faqs:
-- title: Will updates also be free?
-  answer: Updates and ongoing maintenance should be agreed as part of your project scope. Contact us to discuss what support your product needs and how you would like to plan future improvements.
+- title: Are you affiliated with Google? Why do I pay if Google Business Profile is free?
+  answer: TheTechSpectra is an independent software and local visibility consultancy, not affiliated with or endorsed by Google. Creating a Google Business Profile itself is free—our fixed-price packages cover professional setup, eligibility checks, category and service optimization, local keyword research, NAP alignment, portal reporting, and ongoing monthly management.
 
-- title: Discounts for students and Non Profit Organizations?
-  answer: Tell us about your organization, goals, and budget. We can discuss a suitable scope together; any discount or special arrangement will need to be confirmed before work begins.
+- title: Do I keep ownership of my Google Business Profile?
+  answer: Yes, always. You remain the primary owner or co-owner of your Google Business Profile and grant our agency only delegated Manager access. We never collect or store Google passwords, OTPs, recovery codes, or verification PINs.
 
-- title: I need something unique, Can you make it?
-  answer: Yes. We develop websites, web applications, custom software, mobile applications, games, and integrations for SaaS platforms. Share your idea so we can explore requirements and the right technical approach.
+- title: Do you guarantee Google verification, reinstatement, or a top-three Maps ranking?
+  answer: No honest provider can guarantee Google outcomes. Google alone selects verification methods, reviews suspension appeals, and ranks local results. We guarantee transparent specialist work, policy-compliant implementation, and verifiable before-and-after evidence in your client portal.
 
-- title: Is there any documentation and support?
-  answer: Documentation, handover, and ongoing support can be discussed when defining your project. Let us know who will maintain the product and what help your team needs after launch.
+- title: How does the client portal work after I pay?
+  answer: Immediately after Stripe checkout confirms payment, your client workspace is generated with a Project ID, phased delivery checklist, and structured Phase 1 onboarding wizard. Inside /dashboard you can track real phase progress, inspect uploaded snapshots/PDFs/Excel reports, approve copy, add custom tasks or document requests, and open support tickets.
 
-- title: Any refunds?
-  answer: Payment, cancellation, and refund terms depend on the agreement for your project. Please ask us to clarify those terms before starting work or making a payment.
+- title: What countries and currencies do you support?
+  answer: Direct online checkout supports United States (USD) and Canada (CAD) single-location packages. Businesses with 4+ locations or located in other regions can book a free consultation for a custom scope and quotation.
 
-- title: What is a product key?
-  answer: A product key is a code used to activate licensed software. Custom development projects do not necessarily need one; licensing and access requirements can be discussed for your particular product.
-- title: Can you improve an existing website or application?
-  answer: Yes. We can review an existing product, improve its interface and performance, and work on integrations or new features. Start by sharing the current product and the challenges you want to solve.
+- title: What is your refund and cancellation policy?
+  answer: One-time packages (Business Launch and Business Optimize) are eligible for a full refund if cancelled before specialist onboarding review and profile implementation begin; once work starts, refunds apply only to unstarted phases. Business Growth monthly plans carry no mandatory lock-in and can be cancelled any time before the next billing cycle, with prompt deliverable handover and access removal.
 
-- title: How do you estimate a project timeline?
-  answer: Timelines depend on the scope, complexity, integrations, and feedback process. We first clarify the requirements, then discuss milestones and delivery expectations with you.
-
-- title: Can you connect our existing SaaS tools?
-  answer: We build custom integrations to connect platforms and automate workflows. The approach depends on the APIs, permissions, and data available from your chosen tools.
+- title: Can you also build custom software, websites, or AI integrations?
+  answer: Yes. Alongside Google Business Profile & Local SEO services, we engineer custom Next.js websites, web applications, mobile apps, SaaS integrations, and AI agents/workflows tailored to your operations.
 ---

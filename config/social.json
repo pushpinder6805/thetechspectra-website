@@ -1,10 +1,10 @@
 {
-  "facebook": "https://facebook.com/",
-  "twitter": "https://twitter.com/",
+  "facebook": "",
+  "twitter": "",
   "instagram": "",
   "youtube": "",
-  "linkedin": "https://linkedin.com/",
-  "github": "",
+  "linkedin": "",
+  "github": "https://github.com/pushpinder6805",
   "gitlab": "",
   "discord": "",
   "slack": "",
@@ -24,9 +24,9 @@
   "tiktok": "",
   "foursquare": "",
   "rss": "",
-  "email": "",
+  "email": "contact@thetechspectra.com",
   "phone": "",
   "address": "",
-  "skype": "https://skype.com/",
-  "website": ""
+  "skype": "",
+  "website": "https://www.thetechspectra.com"
 }

@@ -1,6 +1,6 @@
 import {
   IoCall,
-  IoGlobeOutline,
+  IoGlobe,
   IoLocation,
   IoLogoBehance,
   IoLogoBitbucket,
@@ -374,7 +374,7 @@ const Social = ({ source, className }) => {
             target="_blank"
             rel="noopener noreferrer nofollow"
           >
-            <IoGlobeOutline />
+            <IoGlobe />
           </a>
         </li>
       )}

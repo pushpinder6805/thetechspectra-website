@@ -1,0 +1,21 @@
+{
+  "brandName": "TheTechSpectra",
+  "legalEntityName": "TheTechSpectra",
+  "siteUrl": "https://www.thetechspectra.com",
+  "supportEmail": "contact@thetechspectra.com",
+  "notificationToEmail": "semrushn@gmail.com",
+  "billingAddress": "United States & Canada Remote Delivery • Registered Billing Address Pending Final Entity Confirmation",
+  "calcomUrl": "",
+  "defaultAdminEmails": ["pinder.chaudhary@gmail.com"],
+  "disclosures": {
+    "independentAgency": "TheTechSpectra is an independent local visibility and software consultancy, not affiliated with or endorsed by Google LLC. Google Business Profile itself is a free product provided by Google; our fees cover professional setup assistance, optimization, local SEO execution, project management, and ongoing reporting.",
+    "noGuarantees": "Google controls listing verification methods, reinstatement reviews, and search/Maps rankings. We do not guarantee Google verification approval, reinstatement outcomes, top-three Map Pack rankings, or specific sales volume.",
+    "ownershipAndAccess": "Clients retain primary ownership or co-ownership of their Google Business Profile at all times. We request only delegated Manager access and never ask for Google passwords, OTPs, recovery codes, or verification PINs.",
+    "metricsDisclaimer": "Reported profile views, call clicks, website clicks, and tracked keywords reflect visibility and engagement indicators only—clicks are not confirmed sales."
+  },
+  "refundPolicy": {
+    "oneTimeBeforeWork": "Full refund if cancelled before Phase 1 onboarding review and profile implementation begin.",
+    "oneTimeInProgress": "Once specialist audit, setup, or optimization work has started, refunds are prorated for unstarted deliverables only; completed phase work and third-party costs are non-refundable.",
+    "monthlySubscription": "Business Growth monthly plans carry no mandatory long-term lock-in and can be cancelled any time before the next billing cycle. On cancellation, billing stops for future periods, all deliverables/reports are handed over, and agency manager access is removed promptly."
+  }
+}

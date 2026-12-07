@@ -1,5 +1,6 @@
 import config from "@config/config.json";
 import theme from "@config/theme.json";
+import businessConfig from "@config/business.json";
 
 import Footer from "@layouts/partials/Footer";
 import Header from "@layouts/partials/Header";
@@ -9,28 +10,56 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../styles/style.scss";
 
 export const metadata = {
-  title: "TheTechSpectra | Design & Development",
+  metadataBase: new URL(businessConfig.siteUrl),
+  title: {
+    default: "TheTechSpectra | Software, AI & Local Visibility Services",
+    template: "%s",
+  },
   description: config.metadata.meta_description,
+  openGraph: {
+    title: "TheTechSpectra | Software, AI & Local Visibility Services",
+    description: config.metadata.meta_description,
+    url: businessConfig.siteUrl,
+    siteName: businessConfig.brandName,
+    type: "website",
+    images: [
+      {
+        url: `${businessConfig.siteUrl}/images/og-cover.svg`,
+        width: 1200,
+        height: 630,
+        alt: "TheTechSpectra",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TheTechSpectra | Software, AI & Local Visibility Services",
+    description: config.metadata.meta_description,
+    images: [`${businessConfig.siteUrl}/images/og-cover.svg`],
+  },
 };
 
 export default function RootLayout({ children }) {
   const pf = theme.fonts.font_family.primary;
   const sf = theme.fonts.font_family.secondary;
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: businessConfig.brandName,
+    url: businessConfig.siteUrl,
+    email: businessConfig.supportEmail,
+    description: config.metadata.meta_description,
+    areaServed: ["United States", "Canada"],
+  };
+
   return (
     <html suppressHydrationWarning={true} lang="en">
       <head>
-        {/* responsive meta */}
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5"
         />
-
-        {/* favicon */}
         <link rel="shortcut icon" href={config.site.favicon} />
-        {/* theme meta */}
-        <meta name="theme-name" content="andromeda-light-nextjs" />
-
-        {/* google font css */}
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -42,19 +71,11 @@ export default function RootLayout({ children }) {
           }&display=swap`}
           rel="stylesheet"
         />
-
-        {/* theme meta */}
-        <meta name="theme-name" content="andromeda-light-nextjs" />
-        <meta name="msapplication-TileColor" content="#000000" />
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: light)"
-          content="#fff"
-        />
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: dark)"
-          content="#000"
+        <meta name="msapplication-TileColor" content="#076f62" />
+        <meta name="theme-color" content="#fafbf8" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
       </head>
       <body suppressHydrationWarning={true}>

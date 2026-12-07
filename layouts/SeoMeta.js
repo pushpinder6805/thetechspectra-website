@@ -13,8 +13,14 @@ const SeoMeta = ({
   noindex,
 }) => {
   const { meta_image, meta_author, meta_description } = config.metadata;
-  const { base_url } = config.site;
-  const pathname = usePathname();
+  const base = config.site.base_url.replace(/\/+$/, "");
+  const pathname = usePathname() || "/";
+  const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const resolvedImage = image || meta_image || "/images/og-cover.svg";
+  const imageUrl = resolvedImage.startsWith("http")
+    ? resolvedImage
+    : `${base}${resolvedImage.startsWith("/") ? "" : "/"}${resolvedImage}`;
+  const canonicalUrl = canonical || `${base}${normalizedPath}`;
 
   return (
     <>
@@ -24,7 +30,7 @@ const SeoMeta = ({
       </title>
 
       {/* canonical url */}
-      {canonical && <link rel="canonical" href={canonical} itemProp="url" />}
+      <link rel="canonical" href={canonicalUrl} itemProp="url" />
 
       {/* noindex robots */}
       {noindex && <meta name="robots" content="noindex,nofollow" />}
@@ -52,10 +58,7 @@ const SeoMeta = ({
         content={plainify(description ? description : meta_description)}
       />
       <meta property="og:type" content="website" />
-      <meta
-        property="og:url"
-        content={`${base_url}/${pathname.replace("/", "")}`}
-      />
+      <meta property="og:url" content={canonicalUrl} />
 
       {/* twitter-title */}
       <meta
@@ -72,16 +75,10 @@ const SeoMeta = ({
       />
 
       {/* og-image */}
-      <meta
-        property="og:image"
-        content={`${base_url}${image ? image : meta_image}`}
-      />
+      <meta property="og:image" content={imageUrl} />
 
       {/* twitter-image */}
-      <meta
-        name="twitter:image"
-        content={`${base_url}${image ? image : meta_image}`}
-      />
+      <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:card" content="summary_large_image" />
     </>
   );

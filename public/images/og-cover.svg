@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fafbf8"/>
+      <stop offset="100%" stop-color="#e8f0e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="120" r="220" fill="#076f62" opacity="0.08"/>
+  <circle cx="140" cy="540" r="180" fill="#172b24" opacity="0.05"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="#ffffff" stroke="#dde3dd" stroke-width="2"/>
+  <rect x="120" y="128" width="52" height="52" rx="14" fill="#facc15"/>
+  <text x="190" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#172b24">thetech<tspan font-weight="500">spectra</tspan><tspan fill="#076f62">.</tspan></text>
+  <rect x="120" y="216" width="380" height="36" rx="18" fill="#edf5ef"/>
+  <text x="142" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#076f62">LOCAL VISIBILITY &amp; SOFTWARE</text>
+  <text x="120" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#172b24">Google Business Profile &amp;</text>
+  <text x="120" y="384" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#076f62">Local SEO Services</text>
+  <text x="120" y="446" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#59645c">Fixed-price US &amp; Canada packages • Client portal • Software &amp; AI</text>
+  <text x="120" y="508" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#172b24">www.thetechspectra.com</text>
+</svg>

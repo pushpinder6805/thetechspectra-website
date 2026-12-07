@@ -20,7 +20,11 @@ export default function HomeFeatures({ feature }) {
         </div>
         <div className="service-grid">
           {feature.features.map((item, i) => (
-            <Link href="/contact" className="service-card" key={item.name}>
+            <Link
+              href={item.link || "/contact"}
+              className="service-card"
+              key={item.name}
+            >
               <div className="card-top">
                 <span className="icon-tile">
                   <Icon name={item.symbol} />

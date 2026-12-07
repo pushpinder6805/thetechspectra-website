@@ -45,7 +45,15 @@ export default function Header() {
                     <ul>
                       {item.children.map((child) => (
                         <li key={child.url}>
-                          <Link href={child.url} onClick={() => setOpen(false)}>
+                          <Link
+                            href={child.url}
+                            onClick={(e) => {
+                              setOpen(false);
+                              e.currentTarget
+                                .closest("details")
+                                ?.removeAttribute("open");
+                            }}
+                          >
                             {child.name}
                           </Link>
                         </li>
