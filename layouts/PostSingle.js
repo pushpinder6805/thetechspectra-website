@@ -3,20 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import ArticleCover from "@components/ArticleCover";
 import { plainify } from "@lib/utils/textConverter";
-import SeoMeta from "./SeoMeta";
 
 const PostSingle = ({ frontmatter, content }) => {
   const { title, image, image_alt, category, author } = frontmatter;
   const description =
-    frontmatter.description || plainify(content).slice(0, 160);
+    frontmatter.description || (plainify(content) || "").slice(0, 160);
   const readingTime = Math.max(
     1,
-    Math.ceil(plainify(content).split(/\s+/).length / 220),
+    Math.ceil((plainify(content) || "").split(/\s+/).filter(Boolean).length / 220),
   );
 
   return (
     <>
-      <SeoMeta title={title} description={description} image={image} />
       <section className="section article-section">
         <div className="container">
           <article className="article-page">

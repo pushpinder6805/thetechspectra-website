@@ -129,7 +129,7 @@ export default function EligibilityWizard({
             {result.route === "direct_checkout"
               ? "Eligible for direct checkout"
               : result.route === "ineligible_website_seo"
-                ? "GBP ineligible — Website SEO path"
+                ? "Google Business Profile ineligible — Website SEO path"
                 : "Specialist consultation first"}
           </span>
           <h3 style={{ marginTop: 10, fontSize: 20 }}>{result.headline}</h3>
@@ -142,7 +142,7 @@ export default function EligibilityWizard({
           <Link className="btn btn-primary" href={checkoutHref}>
             {ctaLabel} <Icon size={16} />
           </Link>
-          <Link className="btn btn-secondary" href="/free-business-profile-audit">
+          <Link className="btn btn-secondary" href="/free-google-business-profile-audit">
             Free Preliminary Audit
           </Link>
         </div>

@@ -6,6 +6,8 @@ import { INDUSTRIES } from "@lib/catalog";
 import { buildPageMetadata, buildServiceJsonLd } from "@lib/seo";
 import businessConfig from "@config/business.json";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return INDUSTRIES.map((ind) => ({ slug: ind.slug }));
 }
@@ -60,7 +62,7 @@ export default function IndustryDetailPage({
                 </Link>
                 <Link
                   className="btn btn-secondary"
-                  href="/free-business-profile-audit"
+                  href="/free-google-business-profile-audit"
                 >
                   Free Preliminary Audit
                 </Link>

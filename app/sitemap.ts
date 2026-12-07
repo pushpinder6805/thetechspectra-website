@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/us",
     "/ca",
     "/industries",
-    "/free-business-profile-audit",
+    "/free-google-business-profile-audit",
     "/book-consultation",
     "/ai-integration",
     "/open-source",
@@ -40,15 +40,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified: now,
-      changeFrequency: route === "" || route.includes("google") ? "weekly" : "monthly",
+      changeFrequency:
+        route === "" ||
+        route.includes("google-business-profile") ||
+        route === "/pricing"
+          ? "weekly"
+          : "monthly",
       priority:
         route === ""
           ? 1
-          : route === "/google-business-profile-services" || route === "/pricing"
+          : route === "/google-business-profile-services" ||
+              route === "/pricing" ||
+              route === "/free-google-business-profile-audit"
             ? 0.95
             : route.startsWith("/google-") || route === "/local-seo-services"
               ? 0.9
-              : 0.7,
+              : route.startsWith("/industries") ||
+                  route === "/us" ||
+                  route === "/ca"
+                ? 0.85
+                : 0.7,
     }),
   );
 }

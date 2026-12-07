@@ -3,8 +3,8 @@
 
 ## Architecture & Key Modules
 
-- **Public Website & SEO Funnels:** Homepage, AI Integration, Open Source, Blog, Industries (`/industries/*`), Service Hub (`/google-business-profile-services`), Eligibility & Path Recommender, US/Canada localized `/pricing`, `/us`, `/ca`, `/free-business-profile-audit`, `/book-consultation` (Cal.com `15min` & `30min`), and legal pages (`/privacy-policy`, `/terms`, `/refund-policy`).
-- **Dynamic SEO:** `app/sitemap.ts` and `app/robots.ts` configured for `https://www.thetechspectra.com`.
+- **Public Website & SEO Funnels:** Homepage, AI Integration, Open Source, Blog, Industries (`/industries/*`), Google Business Profile Services (`/google-business-profile-services`), Eligibility & Path Recommender, US/Canada localized `/pricing`, `/us`, `/ca`, `/free-google-business-profile-audit`, `/book-consultation` (Cal.com `15min` & `30min`), and legal pages (`/privacy-policy`, `/terms`, `/refund-policy`).
+- **Dynamic SEO & Discovery:** `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, `public/humans.txt`, canonical tags, `og-cover.png`, and JSON-LD structured data configured for `https://www.thetechspectra.com`.
 - **PayPal Checkout & Subscriptions:** `lib/paypal.ts`, `app/api/checkout/route.ts`, `app/api/webhooks/paypal/route.ts`, and `app/api/portal/billing-portal/route.ts`.
 - **Worklenz Client Portal (`/dashboard`) & Agency Admin (`/admin`):** Weighted phased progress tracking, Phase 1 onboarding without password collection, custom client requests/tasks, manual snapshots/PDF/Excel uploads in Private Vercel Blob (`/api/files/upload`, `/api/files/[id]`), client approval sign-offs, metrics tracking, and support tickets.
 

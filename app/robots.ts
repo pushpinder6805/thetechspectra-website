@@ -17,9 +17,12 @@ export default function robots(): MetadataRoute.Robots {
           "/checkout/",
           "/login",
           "/signup",
+          "/elements",
+          "/404",
         ],
       },
     ],
     sitemap: `${businessConfig.siteUrl}/sitemap.xml`,
+    host: businessConfig.siteUrl,
   };
 }

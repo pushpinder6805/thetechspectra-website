@@ -40,7 +40,7 @@ export default function ServiceHubView({
                 </Link>
                 <Link
                   className="btn btn-secondary"
-                  href="/free-business-profile-audit"
+                  href="/free-google-business-profile-audit"
                 >
                   Run Free Preliminary Audit
                 </Link>
@@ -86,7 +86,6 @@ export default function ServiceHubView({
                 className={`p2-route-pill ${s.slug === page.slug ? "is-active" : ""}`}
               >
                 {s.h1
-                  .replace("Google Business Profile ", "GBP ")
                   .replace(" & Readiness", "")
                   .replace(" & Suspension Help", "")}
               </Link>

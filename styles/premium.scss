@@ -206,12 +206,12 @@ button:active,
 .navigation {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: 24px;
 }
 .navigation > ul {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 20px;
 }
 .navigation > ul > li > a,
 .nav-details summary {
@@ -221,6 +221,7 @@ button:active,
   padding: 12px 0;
   position: relative;
   display: block;
+  white-space: nowrap;
 }
 .navigation a:hover,
 .navigation .is-active {

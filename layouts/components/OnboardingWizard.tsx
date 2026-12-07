@@ -431,13 +431,13 @@ export default function OnboardingWizard({
       {step === 6 && (
         <div style={{ display: "grid", gap: 14 }}>
           <div>
-            <label>GBP Manager invitation status</label>
+            <label>Google Business Profile Manager invitation status</label>
             <select
               value={formData.gbpAccessStatus || "pending_invite"}
               onChange={(e) => updateField("gbpAccessStatus", e.target.value)}
             >
               <option value="pending_invite">Need instructions to invite agency Manager</option>
-              <option value="invited">Sent GBP Manager invitation to agency</option>
+              <option value="invited">Sent Google Business Profile Manager invitation to agency</option>
               <option value="new_profile">No profile yet — create under my Google account guidance</option>
             </select>
           </div>

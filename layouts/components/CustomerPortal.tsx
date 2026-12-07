@@ -284,7 +284,7 @@ export default function CustomerPortal({
             <Link className="btn btn-primary" href="/pricing">
               Explore Packages <Icon size={16} />
             </Link>
-            <Link className="btn btn-secondary" href="/free-business-profile-audit">
+            <Link className="btn btn-secondary" href="/free-google-business-profile-audit">
               Free Preliminary Audit
             </Link>
           </div>
@@ -827,7 +827,7 @@ export default function CustomerPortal({
                       <option value="complaint">Service Complaint / Escalation</option>
                       <option value="document_request">Request Documents / Files</option>
                       <option value="revision">Content / Profile Revision</option>
-                      <option value="access_help">GBP Manager Access Help</option>
+                      <option value="access_help">Google Business Profile Manager Access Help</option>
                       <option value="billing">Billing Question</option>
                     </select>
                   </div>

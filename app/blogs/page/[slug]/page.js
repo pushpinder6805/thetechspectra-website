@@ -1,12 +1,28 @@
 import Pagination from "@components/Pagination";
 import config from "@config/config.json";
-import SeoMeta from "@layouts/SeoMeta";
+import { buildPageMetadata } from "@lib/seo";
 import { getListPage, getSinglePage } from "@lib/contentParser";
 import { markdownify } from "@lib/utils/textConverter";
 import BlogExplorer from "@components/BlogExplorer";
 import { plainify } from "@lib/utils/textConverter";
 import { notFound } from "next/navigation";
 const { blog_folder } = config.settings;
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }) {
+  const currentPage = parseInt((params && params.slug) || 1);
+  const postIndex = await getListPage(`content/${blog_folder}/_index.md`);
+  const { title, description } = postIndex.frontmatter;
+  const pageSuffix = currentPage > 1 ? ` (Page ${currentPage})` : "";
+  const canonicalPath =
+    currentPage > 1 ? `/blogs/page/${currentPage}` : "/blogs";
+
+  return buildPageMetadata({
+    title: `${title}${pageSuffix} | TheTechSpectra`,
+    description,
+    path: canonicalPath,
+  });
+}
 
 // blog pagination
 const BlogPagination = async ({ params }) => {
@@ -38,10 +54,10 @@ const BlogPagination = async ({ params }) => {
     summary:
       post.frontmatter.desc ||
       post.frontmatter.description ||
-      plainify(post.content).slice(0, Number(config.settings.summary_length)),
+      (plainify(post.content) || "").slice(0, Number(config.settings.summary_length)),
     readingTime: Math.max(
       1,
-      Math.ceil(plainify(post.content).split(/\s+/).length / 220),
+      Math.ceil((plainify(post.content) || "").split(/\s+/).filter(Boolean).length / 220),
     ),
   }));
   const currentPosts = summaries.slice(indexOfFirstPost, indexOfLastPost);
@@ -50,7 +66,6 @@ const BlogPagination = async ({ params }) => {
 
   return (
     <>
-      <SeoMeta title={title} description={frontmatter.description} />
       <section className="section">
         <div className="container">
           <div className="page-heading">

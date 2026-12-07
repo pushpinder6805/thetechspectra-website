@@ -16,7 +16,7 @@
   "nav_button": {
     "enable": true,
     "label": "Free Audit",
-    "link": "/free-business-profile-audit"
+    "link": "/free-google-business-profile-audit"
   },
   "params": {
     "contact_form_action": "/api/contact",
@@ -26,7 +26,7 @@
   },
   "metadata": {
     "meta_author": "TheTechSpectra",
-    "meta_image": "/images/og-cover.svg",
+    "meta_image": "/images/og-cover.png",
     "meta_description": "TheTechSpectra provides Google Business Profile setup, Maps optimization, and Local SEO services for US & Canada alongside custom web apps, software, and AI integrations."
   }
 }

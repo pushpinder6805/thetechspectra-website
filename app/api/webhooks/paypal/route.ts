@@ -256,7 +256,7 @@ export async function POST(request: NextRequest) {
           await sendTransactionalEmail({
             to: getAgencyNotificationEmail(),
             subject: `[Subscription ${mappedStatus}] ${subId} — Handover & Access Removal Required`,
-            text: `PayPal subscription ${subId} changed state (${eventType}). Please prepare final deliverables handover and remove agency GBP Manager access promptly.`,
+            text: `PayPal subscription ${subId} changed state (${eventType}). Please prepare final deliverables handover and remove agency Google Business Profile Manager access promptly.`,
           });
         }
         break;

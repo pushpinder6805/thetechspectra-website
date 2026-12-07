@@ -19,6 +19,41 @@ const nextConfig = {
         destination: "/images/favicon.png",
         permanent: true,
       },
+      {
+        source: "/google-business-verification-help",
+        destination: "/google-business-profile-verification-help",
+        permanent: true,
+      },
+      {
+        source: "/free-business-profile-audit",
+        destination: "/free-google-business-profile-audit",
+        permanent: true,
+      },
+      {
+        source: "/gbp",
+        destination: "/google-business-profile-services",
+        permanent: true,
+      },
+      {
+        source: "/gbp-services",
+        destination: "/google-business-profile-services",
+        permanent: true,
+      },
+      {
+        source: "/gbp-setup",
+        destination: "/google-business-profile-setup",
+        permanent: true,
+      },
+      {
+        source: "/gbp-optimization",
+        destination: "/google-business-profile-optimization",
+        permanent: true,
+      },
+      {
+        source: "/gbp-management",
+        destination: "/google-business-profile-management",
+        permanent: true,
+      },
     ];
   },
 };

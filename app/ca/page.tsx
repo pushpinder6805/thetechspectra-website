@@ -16,7 +16,8 @@ export const metadata = buildPageMetadata({
 export default function CaRegionPage() {
   const ld = buildServiceJsonLd({
     name: "Canada Google Business Profile & Local SEO Services",
-    description: "Fixed-price CA$ GBP setup, optimization, and monthly management across Canada.",
+    description:
+      "Fixed-price CA$ Google Business Profile setup, optimization, and monthly management across Canada.",
     url: `${businessConfig.siteUrl}/ca`,
     areaServed: ["Canada"],
     offers: [

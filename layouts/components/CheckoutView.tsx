@@ -190,7 +190,7 @@ export default function CheckoutView({
             <Icon name="shield" size={18} />
             <div>
               <strong>Online-only businesses are generally ineligible for Google Business Profile.</strong>{" "}
-              Instead of paying for GBP setup,{" "}
+              Instead of paying for Google Business Profile setup,{" "}
               <Link href="/book-consultation" style={{ textDecoration: "underline" }}>
                 book a free consultation
               </Link>{" "}

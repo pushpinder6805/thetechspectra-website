@@ -16,7 +16,8 @@ export const metadata = buildPageMetadata({
 export default function UsRegionPage() {
   const ld = buildServiceJsonLd({
     name: "United States Google Business Profile & Local SEO Services",
-    description: "Fixed-price US$ GBP setup, optimization, and monthly management.",
+    description:
+      "Fixed-price US$ Google Business Profile setup, optimization, and monthly management across the United States.",
     url: `${businessConfig.siteUrl}/us`,
     areaServed: ["United States"],
     offers: [

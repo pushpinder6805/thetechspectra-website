@@ -1,6 +1,5 @@
 import config from "@config/config.json";
 import Cta from "@layouts/components/Cta";
-import SeoMeta from "@layouts/SeoMeta";
 import { buildPageMetadata } from "@lib/seo";
 
 import HomeBanner from "@layouts/partials/HomeBanner";
@@ -11,7 +10,8 @@ import Workflow from "@layouts/partials/Workflow";
 import { getListPage } from "../lib/contentParser";
 
 export const metadata = buildPageMetadata({
-  title: "TheTechSpectra | Websites, AI Integrations & Local SEO Services",
+  title:
+    "TheTechSpectra | Google Business Profile, Local SEO, AI & Software Services",
   description: config.metadata.meta_description,
   path: "/",
 });
@@ -21,12 +21,9 @@ const Home = async () => {
   const { frontmatter } = homePage;
   const { banner, feature, services, principles, workflow, call_to_action } =
     frontmatter;
-  const { title } = config.site;
 
   return (
     <>
-      <SeoMeta title={title} />
-
       {/* Banner */}
       <HomeBanner banner={banner} />
 

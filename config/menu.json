@@ -5,24 +5,24 @@
       "url": "/"
     },
     {
-      "name": "Local SEO & GBP",
+      "name": "Google Business Profile",
       "url": "/google-business-profile-services",
       "hasChildren": true,
       "children": [
         {
-          "name": "GBP Services Hub",
+          "name": "Google Business Profile Services",
           "url": "/google-business-profile-services"
         },
         {
-          "name": "GBP Setup",
+          "name": "Google Business Profile Setup",
           "url": "/google-business-profile-setup"
         },
         {
-          "name": "GBP Optimization",
+          "name": "Google Business Profile Optimization",
           "url": "/google-business-profile-optimization"
         },
         {
-          "name": "GBP Management",
+          "name": "Google Business Profile Management",
           "url": "/google-business-profile-management"
         },
         {
@@ -30,11 +30,11 @@
           "url": "/google-maps-seo"
         },
         {
-          "name": "Verification Help",
-          "url": "/google-business-verification-help"
+          "name": "Google Business Profile Verification Help",
+          "url": "/google-business-profile-verification-help"
         },
         {
-          "name": "Reinstatement Help",
+          "name": "Google Business Profile Reinstatement",
           "url": "/google-business-profile-reinstatement"
         },
         {
@@ -77,7 +77,7 @@
       "name": "Local Visibility",
       "menu": [
         {
-          "text": "GBP Services Hub",
+          "text": "Google Business Profile Services",
           "url": "/google-business-profile-services"
         },
         {
@@ -85,8 +85,8 @@
           "url": "/pricing"
         },
         {
-          "text": "Free Preliminary Audit",
-          "url": "/free-business-profile-audit"
+          "text": "Free Google Business Profile Audit",
+          "url": "/free-google-business-profile-audit"
         },
         {
           "text": "Book Consultation",

@@ -1,4 +1,4 @@
 ---
-title: "Ideas for what comes next."
-description: "Practical guides to web development, APIs, SaaS integrations, databases, cloud deployment, mobile apps, and games from TheTechSpectra."
+title: "Google Business Profile, Local SEO & Engineering Guides"
+description: "Practical guides to Google Business Profile verification, suspension appeals, Google Maps rankings, Next.js websites, AI workflows, and cloud architecture from TheTechSpectra."
 ---

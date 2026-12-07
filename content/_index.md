@@ -5,7 +5,7 @@ banner:
   image: /images/banner-art.svg
   button:
     enable: true
-    label: "Explore GBP & Local SEO"
+    label: "Explore Google Business Profile"
     link: "/google-business-profile-services"
 
 # feature
@@ -14,7 +14,7 @@ feature:
   features:
   - name: Google Business Profile & Maps SEO
     symbol: globe
-    content: Fixed-price GBP setup, optimization, and ongoing local visibility management with a transparent client portal.
+    content: Fixed-price Google Business Profile setup, optimization, and ongoing local visibility management with a transparent client portal.
     link: /google-business-profile-services
   - name: Website development
     symbol: globe
@@ -79,7 +79,7 @@ services:
     button:
       enable: true
       label: Run a free audit
-      link: /free-business-profile-audit
+      link: /free-google-business-profile-audit
 
 principles:
   title: Built on the details that matter.
@@ -118,5 +118,5 @@ call_to_action:
   button:
     enable: true
     label: "Run Free Audit"
-    link: "/free-business-profile-audit"
+    link: "/free-google-business-profile-audit"
 ---

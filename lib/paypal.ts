@@ -262,7 +262,9 @@ async function ensurePayPalProduct(): Promise<string> {
     "/v1/catalogs/products?page_size=20",
   );
   const found = list.products?.find(
-    (p) => p.name === "THETECHSPECTRA GBP & Local SEO Monthly Growth",
+    (p) =>
+      p.name === "THETECHSPECTRA Google Business Profile & Local SEO Monthly Growth" ||
+      p.name === "THETECHSPECTRA GBP & Local SEO Monthly Growth",
   );
   if (found?.id) {
     _cachedProductId = found.id;
@@ -275,7 +277,7 @@ async function ensurePayPalProduct(): Promise<string> {
       "PayPal-Request-Id": "prod-thetechspectra-gbp-growth",
     },
     body: JSON.stringify({
-      name: "THETECHSPECTRA GBP & Local SEO Monthly Growth",
+      name: "THETECHSPECTRA Google Business Profile & Local SEO Monthly Growth",
       description:
         "Monthly Google Business Profile optimization, local SEO tracking, manual audits, and client portal reporting.",
       type: "SERVICE",

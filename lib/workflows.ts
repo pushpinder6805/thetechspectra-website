@@ -544,7 +544,7 @@ export async function fulfillPaidOrder(params: {
       organizationId,
       projectId: project.id,
       title: `Project ${projectCode} created — complete Phase 1 onboarding`,
-      body: `Your ${pkgDef?.name || "package"} workspace is ready. Complete your structured onboarding form and delegated GBP access check to begin.`,
+      body: `Your ${pkgDef?.name || "package"} workspace is ready. Complete your structured onboarding form and delegated Google Business Profile Manager access check to begin.`,
       actionUrl: `/dashboard?project=${project.id}&tab=onboarding`,
     });
   }

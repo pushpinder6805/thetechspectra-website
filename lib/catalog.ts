@@ -123,7 +123,7 @@ export const PACKAGES: PackageCatalogItem[] = [
     deliverables: [
       "Ongoing profile management, seasonal hours, and service updates",
       "Monthly local keyword & visibility snapshot tracking",
-      "Up to 4 policy-compliant GBP updates/posts per month",
+      "Up to 4 policy-compliant Google Business Profile updates/posts per month",
       "Review monitoring and client-approved review responses",
       "NAP & directory citation monitoring and cleanup tracking",
       "Monthly PDF & spreadsheet performance report + portal support queue",
@@ -221,7 +221,7 @@ export const ADDONS: AddonCatalogItem[] = [
     priceUsdCents: null,
     priceCadCents: null,
     billingType: "custom",
-    description: "Fast, conversion-focused city or service landing page linked from your GBP.",
+    description: "Fast, conversion-focused city or service landing page linked from your Google Business Profile.",
   },
   {
     slug: "small-business-website",
@@ -267,7 +267,7 @@ export const PHASE_BLUEPRINTS: PhaseBlueprint[] = [
         dueOffsetDays: 2,
       },
       {
-        title: "Confirm delegated GBP Manager access (no passwords)",
+        title: "Confirm delegated Google Business Profile Manager access (no passwords)",
         description: "Guide client to invite agency manager email while retaining primary ownership.",
         weight: 15,
         dueOffsetDays: 2,
@@ -312,7 +312,7 @@ export const PHASE_BLUEPRINTS: PhaseBlueprint[] = [
     tasks: [
       {
         title: "Primary & secondary category alignment",
-        description: "Select accurate primary and secondary GBP categories matched to priority revenue services.",
+        description: "Select accurate primary and secondary Google Business Profile categories matched to priority revenue services.",
         weight: 15,
         dueOffsetDays: 6,
       },
@@ -395,7 +395,7 @@ export const PHASE_BLUEPRINTS: PhaseBlueprint[] = [
     exitCondition: "Monthly deliverables uploaded and next billing cycle initialized.",
     tasks: [
       {
-        title: "Publish monthly GBP posts (up to 4 compliant updates)",
+        title: "Publish monthly Google Business Profile posts (up to 4 compliant updates)",
         description: "Draft and publish seasonal offers, project highlights, and service updates.",
         weight: 25,
         dueOffsetDays: 25,
@@ -545,7 +545,7 @@ export const SERVICE_PAGES: Record<
   },
   "google-business-profile-setup": {
     slug: "google-business-profile-setup",
-    eyebrow: "GBP SETUP & VERIFICATION GUIDANCE",
+    eyebrow: "GOOGLE BUSINESS PROFILE SETUP & VERIFICATION",
     h1: "Google Business Profile Setup & Claiming Service",
     seoTitle: "Google Business Profile Setup & Claiming Service | TheTechSpectra",
     metaDescription:
@@ -585,7 +585,7 @@ export const SERVICE_PAGES: Record<
   },
   "google-business-profile-management": {
     slug: "google-business-profile-management",
-    eyebrow: "RECURRING GBP MANAGEMENT",
+    eyebrow: "RECURRING GOOGLE BUSINESS PROFILE MANAGEMENT",
     h1: "Ongoing Google Business Profile Management",
     seoTitle: "Ongoing Google Business Profile Management & Reporting | TheTechSpectra",
     metaDescription:
@@ -593,7 +593,7 @@ export const SERVICE_PAGES: Record<
     lead: "Keep your Google Business Profile active, accurate, and competitive every month with consistent updates, monitored reviews, and clear portal reporting.",
     recommendedPackage: "business-growth",
     highlights: [
-      "Up to 4 policy-compliant GBP updates/posts per month",
+      "Up to 4 policy-compliant Google Business Profile updates/posts per month",
       "Review monitoring with client-approved response templates",
       "Monthly snapshot tracking, citation monitoring, and executive reports",
     ],
@@ -623,11 +623,11 @@ export const SERVICE_PAGES: Record<
       "Supports ongoing Business Growth monthly management",
     ],
   },
-  "google-business-verification-help": {
-    slug: "google-business-verification-help",
+  "google-business-profile-verification-help": {
+    slug: "google-business-profile-verification-help",
     eyebrow: "VERIFICATION GUIDANCE",
-    h1: "Google Business Verification Help & Readiness",
-    seoTitle: "Google Business Verification Assistance & Readiness | TheTechSpectra",
+    h1: "Google Business Profile Verification Help & Readiness",
+    seoTitle: "Google Business Profile Verification Assistance & Readiness | TheTechSpectra",
     metaDescription:
       "Get expert guidance preparing signage, registration evidence, and profile accuracy for Google Business Profile video, postcard, or document verification.",
     lead: "Google selects the verification method and retains final approval—we help ensure your business details, eligibility, and supporting documentation are ready before you submit.",
@@ -680,7 +680,7 @@ export const SERVICE_PAGES: Record<
       "Citation cleanup and consistent Name, Address, Phone alignment",
     ],
     checklist: [
-      "Ideal standalone option for online-only businesses ineligible for GBP",
+      "Ideal standalone option for online-only businesses ineligible for Google Business Profile",
       "Built on clean Next.js/modern web standards by TheTechSpectra engineers",
       "Track website SEO tasks and deliverables inside your client workspace",
     ],
@@ -750,7 +750,7 @@ export function recommendPackage(input: {
       route: "direct_checkout",
       headline: "Recommended: Business Growth",
       explanation:
-        "Ongoing monthly GBP management with up to 4 posts/month, review monitoring with approved replies, snapshot tracking, and monthly reporting.",
+        "Ongoing monthly Google Business Profile management with up to 4 posts/month, review monitoring with approved replies, snapshot tracking, and monthly reporting.",
     };
   }
 

@@ -1,0 +1,41 @@
+# TheTechSpectra (THETECHSPECTRA)
+
+> Custom websites, software engineering, AI integrations, and fixed-price Google Business Profile & Local SEO services for eligible local businesses across the United States (USD) and Canada (CAD).
+
+- Canonical Site: https://www.thetechspectra.com
+- Legal Entity: THETECHSPECTRA
+- Billing Address: Meerpur Kotla, Tehsil Nahan, Sirmour, HP, India
+- Support Email: contact@thetechspectra.com
+- XML Sitemap: https://www.thetechspectra.com/sitemap.xml
+
+## Core Google Business Profile & Local SEO Services
+- [Google Business Profile Services Hub](https://www.thetechspectra.com/google-business-profile-services): Complete overview, guided package & eligibility wizard, US & Canada pricing, and client portal workflow.
+- [Google Business Profile Setup & Claiming](https://www.thetechspectra.com/google-business-profile-setup): Fixed-price profile creation, claiming, and verification readiness guidance (Business Launch).
+- [Google Business Profile Optimization](https://www.thetechspectra.com/google-business-profile-optimization): Full profile audit, primary/secondary category alignment, service descriptions, local keyword optimization, and baseline/post snapshots (Business Optimize).
+- [Ongoing Google Business Profile Management](https://www.thetechspectra.com/google-business-profile-management): Monthly Google Business Profile updates, review monitoring, local keyword tracking, and monthly PDF/Excel reporting (Business Growth).
+- [Google Maps SEO](https://www.thetechspectra.com/google-maps-seo): Location optimization and local landing page alignment for Google Maps and Local Pack visibility.
+- [Google Business Profile Verification Help](https://www.thetechspectra.com/google-business-profile-verification-help): Pre-verification signage, address compliance, and evidence readiness support.
+- [Google Business Profile Reinstatement & Suspension Help](https://www.thetechspectra.com/google-business-profile-reinstatement): Consultation-first violation triage and official appeal evidence assembly for suspended listings.
+- [Local SEO Services](https://www.thetechspectra.com/local-seo-services): Website technical SEO, local landing pages, and schema markup for service businesses and online-only brands.
+
+## Regional Pricing, Tools & Booking
+- [Pricing & Packages (US USD & Canada CAD)](https://www.thetechspectra.com/pricing): Business Launch (US$199 / CA$279), Business Optimize (US$399 / CA$549), Business Growth (US$299/mo / CA$399/mo), and Enterprise Multi-Location custom quotes.
+- [United States Services (USD)](https://www.thetechspectra.com/us)
+- [Canada Services (CAD)](https://www.thetechspectra.com/ca)
+- [Industries We Serve](https://www.thetechspectra.com/industries): Plumbers, HVAC, Electricians, Dentists, Lawyers, Restaurants, Auto Repair, Salons, Real Estate, Clinics & Fitness.
+- [Free Google Business Profile Audit](https://www.thetechspectra.com/free-google-business-profile-audit): Live website local SEO readiness checks plus specialist preliminary listing review.
+- [Book Specialist Consultation](https://www.thetechspectra.com/book-consultation): 15-minute discovery (https://cal.com/thetechspectra/15min) and 30-minute strategy consultation (https://cal.com/thetechspectra/30min).
+
+## Software Engineering, AI & Guides
+- [AI Integration & Agents](https://www.thetechspectra.com/ai-integration)
+- [Open Source Projects](https://www.thetechspectra.com/open-source)
+- [Google Business Profile, Local SEO & Engineering Guides](https://www.thetechspectra.com/blogs)
+- [Frequently Asked Questions](https://www.thetechspectra.com/faq)
+- [Contact Us](https://www.thetechspectra.com/contact)
+
+## Policies & Disclosures
+- Independent Agency Notice: THETECHSPECTRA is an independent consultancy, not affiliated with or endorsed by Google LLC.
+- Client Ownership & Security: Clients retain primary profile ownership; we use delegated Manager access only and never ask for passwords, OTPs, or recovery codes.
+- [Privacy Policy](https://www.thetechspectra.com/privacy-policy)
+- [Terms & Conditions](https://www.thetechspectra.com/terms)
+- [Refund & Cancellation Policy](https://www.thetechspectra.com/refund-policy)

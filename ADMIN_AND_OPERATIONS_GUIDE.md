@@ -71,13 +71,13 @@ Follow these exact steps inside `/admin` → **Projects & Delivery** to take a p
 1. Verify all required phase tasks and client approval items are complete (`100%`).
 2. Optionally set Project status to **`qa`** during internal review, or click **`Mark Ready for Approval`** (`status: "ready_for_approval"`) and send a **`Final Delivery & Handover`** approval request if you want explicit client final sign-off.
 3. Click **`Approve & Complete Project`** (sets `status: "completed"` and updates `lastCustomerUpdate`) or use **Save Project Status** to record external dependency notes (e.g., `awaiting_google` while waiting on Google verification/reinstatement review).
-4. For **Business Growth** monthly cancellations: once a customer cancels in `/dashboard` (`Manage PayPal Autopay` / `Cancel Plan`) or a PayPal cancellation webhook arrives, prepare final report exports and remove agency GBP Manager access promptly.
+4. For **Business Growth** monthly cancellations: once a customer cancels in `/dashboard` (`Manage PayPal Autopay` / `Cancel Plan`) or a PayPal cancellation webhook arrives, prepare final report exports and remove agency Google Business Profile Manager access promptly.
 
 ---
 
 ## 3. CRM Leads, Free Audits, Proposals & Cal.com Scheduling
 
-- **Free Preliminary Audit (`/free-business-profile-audit`):** Calls `/api/audit`, inspects live public website HTML tags (HTTPS, `<title>`, meta description, H1, mobile viewport, phone link, `LocalBusiness` JSON-LD) while marking private GBP metrics honestly as `Unavailable (manual review)`, creates a `LEAD-xxxxx` record, and emails confirmation.
+- **Free Google Business Profile Audit (`/free-google-business-profile-audit`):** Calls `/api/audit`, inspects live public website HTML tags (HTTPS, `<title>`, meta description, H1, mobile viewport, phone link, `LocalBusiness` JSON-LD) while marking private Google Business Profile metrics honestly as `Unavailable (manual review)`, creates a `LEAD-xxxxx` record, and emails confirmation.
 - **Consultation Booking (`/book-consultation`):**
   - **15-Min Discovery / Audit Call:** `https://cal.com/thetechspectra/15min`
   - **30-Min Strategy Consultation:** `https://cal.com/thetechspectra/30min`

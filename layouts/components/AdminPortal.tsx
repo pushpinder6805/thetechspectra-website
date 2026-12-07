@@ -667,7 +667,7 @@ export default function AdminPortal() {
                         name="title"
                         className="form-input"
                         required
-                        placeholder="Task title (e.g. Publish secondary GBP categories)"
+                        placeholder="Task title (e.g. Publish secondary Google Business Profile categories)"
                       />
                       <div className="form-grid">
                         <select name="priority" defaultValue="medium">

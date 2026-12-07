@@ -16,7 +16,7 @@ const SeoMeta = ({
   const base = config.site.base_url.replace(/\/+$/, "");
   const pathname = usePathname() || "/";
   const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  const resolvedImage = image || meta_image || "/images/og-cover.svg";
+  const resolvedImage = image || meta_image || "/images/og-cover.png";
   const imageUrl = resolvedImage.startsWith("http")
     ? resolvedImage
     : `${base}${resolvedImage.startsWith("/") ? "" : "/"}${resolvedImage}`;

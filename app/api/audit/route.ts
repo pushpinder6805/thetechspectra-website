@@ -273,7 +273,7 @@ export async function POST(request: NextRequest) {
         `We received your preliminary audit request (${leadCode}) for ${input.businessName} (${input.cityServiceArea}).`,
         preliminaryScore !== null
           ? `Preliminary website & readiness score (across available signals): ${preliminaryScore}/100.`
-          : "Preliminary score: Pending manual website & GBP review.",
+          : "Preliminary score: Pending manual website & Google Business Profile review.",
         `Recommended next step: ${recommendation.headline}`,
         "",
         "Note: Unknown Google Business Profile fields are marked unavailable rather than zero until a specialist reviews your listing manually.",
@@ -294,7 +294,7 @@ export async function POST(request: NextRequest) {
       websiteChecks: websiteAudit.checks,
       recommendation,
       disclaimer:
-        "Illustrative preliminary assessment, not an official Google score. Fields requiring manual GBP inspection are labeled unavailable rather than zero.",
+        "Illustrative preliminary assessment, not an official Google score. Fields requiring manual Google Business Profile inspection are labeled unavailable rather than zero.",
     });
   } catch (error) {
     console.error("Free audit error:", error);

@@ -1,0 +1,10 @@
+/* TEAM */
+Organization: THETECHSPECTRA (TheTechSpectra)
+Contact: contact [at] thetechspectra.com
+Location: Meerpur Kotla, Tehsil Nahan, Sirmour, HP, India
+Service Regions: United States, Canada
+
+/* SITE */
+Domain: https://www.thetechspectra.com
+Services: Google Business Profile Setup & Optimization, Google Maps SEO, Local SEO, Custom Websites, AI Integrations
+Stack: Next.js, TypeScript, Neon Postgres, Drizzle ORM, Better Auth, PayPal REST API, Private Vercel Blob

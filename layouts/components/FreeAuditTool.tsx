@@ -24,7 +24,7 @@ export default function FreeAuditTool() {
       websiteUrl: String(fd.get("websiteUrl") || ""),
       mapsUrl: String(fd.get("mapsUrl") || ""),
       attribution: {
-        landingPath: "/free-business-profile-audit",
+        landingPath: "/free-google-business-profile-audit",
         referrer: typeof document !== "undefined" ? document.referrer : "",
       },
     };
@@ -177,7 +177,7 @@ export default function FreeAuditTool() {
               <li>
                 <Icon name="check" size={16} />
                 <span>
-                  GBP fields that require manual listing review are clearly marked{" "}
+                  Google Business Profile fields that require manual listing review are clearly marked{" "}
                   <strong>Unavailable</strong> rather than shown as zero.
                 </span>
               </li>

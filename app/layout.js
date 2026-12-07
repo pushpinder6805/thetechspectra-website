@@ -12,30 +12,30 @@ import "../styles/style.scss";
 export const metadata = {
   metadataBase: new URL(businessConfig.siteUrl),
   title: {
-    default: "TheTechSpectra | Software, AI & Local Visibility Services",
+    default: "TheTechSpectra | Google Business Profile, Local SEO & Software Services",
     template: "%s",
   },
   description: config.metadata.meta_description,
   openGraph: {
-    title: "TheTechSpectra | Software, AI & Local Visibility Services",
+    title: "TheTechSpectra | Google Business Profile, Local SEO & Software Services",
     description: config.metadata.meta_description,
     url: businessConfig.siteUrl,
     siteName: businessConfig.brandName,
     type: "website",
     images: [
       {
-        url: `${businessConfig.siteUrl}/images/og-cover.svg`,
+        url: `${businessConfig.siteUrl}/images/og-cover.png`,
         width: 1200,
         height: 630,
-        alt: "TheTechSpectra",
+        alt: "TheTechSpectra — Google Business Profile & Local SEO Services",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TheTechSpectra | Software, AI & Local Visibility Services",
+    title: "TheTechSpectra | Google Business Profile, Local SEO & Software Services",
     description: config.metadata.meta_description,
-    images: [`${businessConfig.siteUrl}/images/og-cover.svg`],
+    images: [`${businessConfig.siteUrl}/images/og-cover.png`],
   },
 };
 
@@ -46,10 +46,25 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: businessConfig.brandName,
+    legalName: businessConfig.legalEntityName,
     url: businessConfig.siteUrl,
+    logo: `${businessConfig.siteUrl}/images/logo.png`,
+    image: `${businessConfig.siteUrl}/images/og-cover.png`,
     email: businessConfig.supportEmail,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Meerpur Kotla, Tehsil Nahan",
+      addressRegion: "Sirmour, HP",
+      addressCountry: "IN",
+    },
     description: config.metadata.meta_description,
     areaServed: ["United States", "Canada"],
+  };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: businessConfig.brandName,
+    url: businessConfig.siteUrl,
   };
 
   return (
@@ -76,6 +91,10 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body suppressHydrationWarning={true}>
