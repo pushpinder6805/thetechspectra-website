@@ -400,6 +400,7 @@ export default function AdminPortal() {
                       </div>
 
                       <form
+                        key={`${activeProject.id}:${activeProject.status}:${activeProject.lastCustomerUpdate || ""}:${activeProject.externalDependencyNote || ""}`}
                         onSubmit={(e) => {
                           e.preventDefault();
                           const fd = new FormData(e.currentTarget);
@@ -416,6 +417,22 @@ export default function AdminPortal() {
                         }}
                         style={{ display: "grid", gap: 10, paddingTop: 12, borderTop: "1px solid #edf0ea" }}
                       >
+                        <div className="p2-banner-note" style={{ marginBottom: 4 }}>
+                          <Icon name="check" size={16} />
+                          <div>
+                            <strong>Approval Flow:</strong>{" "}
+                            1. Approve Onboarding (
+                            <strong>{activeProject.onboarding?.status || "draft"}</strong>) →{" "}
+                            2. Complete Phases &amp; Upload Snapshots/PDF/Excel (
+                            <strong>{activeProject.attachments?.length || 0}</strong> files) →{" "}
+                            3. Client Approvals (
+                            <strong>
+                              {(activeProject.approvals || []).filter((a: any) => a.status === "approved").length}/
+                              {activeProject.approvals?.length || 0}
+                            </strong>
+                            ) → 4. Mark Complete.
+                          </div>
+                        </div>
                         <div className="form-grid">
                           <div>
                             <label>Project status</label>
@@ -457,9 +474,49 @@ export default function AdminPortal() {
                             defaultValue={activeProject.externalDependencyNote || ""}
                           />
                         </div>
-                        <button className="btn btn-secondary" type="submit" disabled={busy}>
-                          Save Project Status
-                        </button>
+                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                          <button className="btn btn-secondary" type="submit" disabled={busy}>
+                            Save Project Status
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            disabled={busy}
+                            onClick={() =>
+                              patchProject(
+                                activeProject.id,
+                                {
+                                  action: "update_project_status",
+                                  status: "ready_for_approval",
+                                  lastCustomerUpdate:
+                                    "Deliverables uploaded and ready for final client review & sign-off.",
+                                },
+                                "Project marked ready for final client approval.",
+                              )
+                            }
+                          >
+                            Mark Ready for Approval
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={busy}
+                            onClick={() =>
+                              patchProject(
+                                activeProject.id,
+                                {
+                                  action: "update_project_status",
+                                  status: "completed",
+                                  lastCustomerUpdate:
+                                    "All project phases approved and completed. Final deliverables are available in your portal.",
+                                },
+                                "Project approved and marked Completed.",
+                              )
+                            }
+                          >
+                            Approve &amp; Complete Project
+                          </button>
+                        </div>
                       </form>
                     </div>
                   )}
@@ -566,6 +623,73 @@ export default function AdminPortal() {
                         </div>
                       ))}
                     </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const form = e.currentTarget;
+                        const fd = new FormData(form);
+                        patchProject(
+                          activeProject.id,
+                          {
+                            action: "create_task",
+                            phaseId: fd.get("phaseId"),
+                            title: fd.get("title"),
+                            taskType: fd.get("taskType"),
+                            priority: fd.get("priority"),
+                            weight: Number(fd.get("weight") || 10),
+                            customerVisible: fd.get("customerVisible") === "true",
+                            description: fd.get("description") || "",
+                          },
+                          "Task added to project phase.",
+                        );
+                        form.reset();
+                      }}
+                      style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #edf0ea", display: "grid", gap: 10 }}
+                    >
+                      <strong style={{ fontSize: 13 }}>Add Agency Task or Milestone</strong>
+                      <div className="form-grid">
+                        <select name="phaseId" required>
+                          {activeProject.phases.map((ph: any) => (
+                            <option key={ph.id} value={ph.id}>
+                              Phase {ph.phaseNumber}: {ph.name}
+                            </option>
+                          ))}
+                        </select>
+                        <select name="taskType" defaultValue="agency_work">
+                          <option value="agency_work">Agency Task</option>
+                          <option value="approval">Approval Milestone</option>
+                          <option value="document_request">Document Request</option>
+                          <option value="client_request">Client Request</option>
+                        </select>
+                      </div>
+                      <input
+                        name="title"
+                        className="form-input"
+                        required
+                        placeholder="Task title (e.g. Publish secondary GBP categories)"
+                      />
+                      <div className="form-grid">
+                        <select name="priority" defaultValue="medium">
+                          <option value="low">Low Priority</option>
+                          <option value="medium">Medium Priority</option>
+                          <option value="high">High Priority</option>
+                          <option value="urgent">Urgent</option>
+                        </select>
+                        <select name="customerVisible" defaultValue="true">
+                          <option value="true">Visible to Client</option>
+                          <option value="false">Internal Staff Only</option>
+                        </select>
+                      </div>
+                      <input
+                        name="description"
+                        className="form-input"
+                        placeholder="Optional deliverable summary..."
+                      />
+                      <button className="btn btn-secondary" type="submit" disabled={busy}>
+                        Add Task to Phase
+                      </button>
+                    </form>
                   </div>
                 )}
               </div>
@@ -606,6 +730,44 @@ export default function AdminPortal() {
                         Upload Deliverable <Icon size={15} />
                       </button>
                     </form>
+
+                    {(activeProject.attachments || []).length > 0 && (
+                      <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #edf0ea", display: "grid", gap: 8 }}>
+                        <strong style={{ fontSize: 12.5 }}>
+                          Uploaded Deliverables ({activeProject.attachments.length})
+                        </strong>
+                        {activeProject.attachments.map((att: any) => (
+                          <div
+                            key={att.id}
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              gap: 8,
+                              fontSize: 12,
+                              padding: "8px 10px",
+                              background: "#f6f8f4",
+                              borderRadius: 8,
+                            }}
+                          >
+                            <div>
+                              <strong>{att.title || att.fileName}</strong>{" "}
+                              {!att.customerVisible && (
+                                <span className="p2-badge p2-badge-warn">Internal</span>
+                              )}
+                            </div>
+                            <a
+                              href={`/api/files/${att.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: "#076f62", fontWeight: 700 }}
+                            >
+                              Download
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Manual Metrics Entry */}
@@ -734,6 +896,36 @@ export default function AdminPortal() {
                         Send Approval Request
                       </button>
                     </form>
+
+                    {(activeProject.approvals || []).length > 0 && (
+                      <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #edf0ea", display: "grid", gap: 8 }}>
+                        <strong style={{ fontSize: 12.5 }}>
+                          Client Approval Requests ({activeProject.approvals.length})
+                        </strong>
+                        {activeProject.approvals.map((appr: any) => (
+                          <div
+                            key={appr.id}
+                            style={{
+                              padding: 10,
+                              borderRadius: 8,
+                              background: "#f6f8f4",
+                              border: "1px solid #dde3dd",
+                              fontSize: 12,
+                            }}
+                          >
+                            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center" }}>
+                              <strong>{appr.title}</strong>
+                              <StatusBadge status={appr.status} />
+                            </div>
+                            {appr.customerComment && (
+                              <div style={{ marginTop: 4, color: "#59645c" }}>
+                                Client comment: {appr.customerComment}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -932,7 +1124,7 @@ function AdminTicketCard({
 
   return (
     <div className="portal-card">
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap" }}>
         <div>
           <span className="p2-badge">{ticket.ticketCode}</span>{" "}
           <span className="p2-badge">{ticket.projectCode}</span>{" "}
@@ -942,7 +1134,7 @@ function AdminTicketCard({
         <select
           value={ticket.status}
           onChange={(e) => onStatus(e.target.value)}
-          style={{ minHeight: 36, padding: "4px 10px", width: "auto" }}
+          style={{ minHeight: 36, height: 38, padding: "4px 10px", width: "auto" }}
         >
           {["open", "in_progress", "awaiting_customer", "resolved", "closed"].map((st) => (
             <option key={st} value={st}>
