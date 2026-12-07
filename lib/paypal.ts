@@ -195,17 +195,15 @@ export async function createPayPalOrder(params: {
               value: centsToPayPalValue(item.unitAmountCents),
             },
             quantity: String(item.quantity || 1),
-            category: "DIGITAL_GOODS",
           })),
         },
       ],
       payment_source: {
         paypal: {
-          ...(params.customerEmail ? { email_address: params.customerEmail } : {}),
           experience_context: {
             brand_name: "THETECHSPECTRA",
             locale: "en-US",
-            landing_page: "GUEST_CHECKOUT",
+            landing_page: "LOGIN",
             shipping_preference: "NO_SHIPPING",
             user_action: "PAY_NOW",
             return_url: params.returnUrl,
@@ -428,7 +426,6 @@ export async function createPayPalSubscription(params: {
           given_name: givenName.slice(0, 120),
           surname: surname.slice(0, 120),
         },
-        email_address: params.subscriberEmail,
       },
       application_context: {
         brand_name: "THETECHSPECTRA",
